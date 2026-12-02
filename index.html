@@ -67,56 +67,58 @@
 
         @media screen { #print-area { display: none !important; } }
         @media print {
+            /* 투어메이커 표준 일정표양식 인쇄 품질 */
             @page { size: A4 portrait; margin: 12mm 10mm; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            html, body { background: #fff !important; color: #1e293b !important; }
+            html, body { background: #fff !important; color: #1e293b !important; margin: 0 !important; padding: 0 !important; font-size: 13.5px; line-height: 1.5; }
+            a[href]:after { content: none !important; }
             body > *:not(#print-area) { display: none !important; }
             #print-area, #print-area * { font-family: 'Noto Sans KR', sans-serif; box-sizing: border-box; }
-            #print-area { display: block !important; width: 100%; }
-            .print-page { display: block; width: 100%; }
-            .print-page-break { page-break-after: always; break-after: page; }
-            .std-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 8px; margin-bottom: 10px; }
-            .std-header img { height: 36px; object-fit: contain; }
-            .std-doc-info { text-align: right; font-size: 12px; color: #475569; font-weight: 500; }
-            .std-title { text-align: center; margin-bottom: 8px; }
-            .std-title h1 { font-size: 18px; font-weight: 700; color: #0f172a; margin: 0; letter-spacing: -0.5px; line-height: 1.3; }
-            .std-title p { font-size: 12px; color: #475569; margin: 4px 0 0; }
-            .std-overview { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 7px 14px; margin-bottom: 8px; font-size: 12px; }
-            .std-overview div { display: flex; gap: 6px; }
-            .std-overview .label { font-weight: 700; color: #004098; }
-            .std-table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 8px; }
-            .std-table th { border: 1px solid #1e293b !important; background: #f8fafc !important; font-weight: 700; text-align: center; padding: 6px !important; color: #1e293b; font-size: 12.5px; }
-            .std-table td { border: 1px solid #1e293b !important; padding: 6px 9px !important; vertical-align: top; word-break: keep-all; line-height: 1.45; }
-            .std-table tbody tr, .std-table td { page-break-inside: avoid; break-inside: avoid; }
-            .col-date { width: 11%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle !important; }
-            .col-desc { width: 75%; }
-            .col-meal { width: 14%; text-align: left; vertical-align: middle !important; }
-            .time-flow { margin-bottom: 2px; font-weight: 500; }
-            .time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 5px; min-width: 34px; }
-            .highlight { font-weight: 700; color: #0f172a; }
-            .desc-list { list-style: none; margin: 3px 0 !important; padding-left: 4px; }
-            .desc-list li { position: relative; padding-left: 12px; margin-bottom: 1px !important; line-height: 1.4; }
-            .desc-list li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 5px; color: #004098; }
-            .hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 5px 0 4px; }
-            .hotel-info { font-size: 11.5px; color: #0f172a; }
-            .meal-simple { font-size: 11.5px; line-height: 1.5; }
-            .meal-simple strong { color: #004098; margin-right: 3px; }
-            .remarks { font-size: 11px; color: #64748b; text-align: right; font-weight: 500; margin: 0 0 6px; }
-            .footer-box { margin-top: 8px; padding-top: 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-top: 1px solid #e2e8f0; }
-            .brand-link { font-size: 11px; color: #6c757d; text-decoration: none; }
-            .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; font-size: 12.5px; font-weight: 700; color: #0f172a; }
-            .print-section-title { font-size: 13.5px; font-weight: 800; color: #004098; margin: 10px 0 6px; border-left: 4px solid #004098; padding-left: 8px; }
-            .print-box-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-bottom: 6px; }
-            .print-box { border: 1px solid #94a3b8; border-radius: 6px; padding: 7px 10px; font-size: 11.5px; line-height: 1.45; background: #fff !important; }
-            .print-box strong { color: #004098; }
-            .print-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 2px 0 8px; }
-            .print-check-item { display: flex; align-items: center; gap: 8px; font-size: 11.5px; line-height: 1.35; border: 1px solid #94a3b8; border-radius: 6px; padding: 7px 10px; background: #fff !important; }
-            .print-check-box { width: 13px; height: 13px; border: 1.5px solid #004098; border-radius: 3px; flex-shrink: 0; }
-            .print-qr-panel { display: flex; gap: 14px; align-items: center; border: 2px solid #004098; border-radius: 10px; padding: 10px 14px; background: #f8fafc !important; margin-top: 8px; }
-            .print-qr-panel img { width: 112px; height: 112px; flex-shrink: 0; border: 1px solid #e2e8f0; background: #fff; }
-            .print-qr-panel h3 { font-size: 14px; font-weight: bold; color: #004098; margin: 0 0 4px; }
-            .print-qr-panel p { font-size: 11.5px; line-height: 1.45; color: #334155; margin: 0 0 4px; }
-            .print-qr-url { font-size: 11px; font-weight: bold; color: #0f172a; word-break: break-all; }
+            #print-area { display: block !important; width: 100%; color: #1e293b; }
+            #print-area .page-container { width: 100%; display: block; }
+            #print-area .page-break { page-break-after: always; break-after: page; }
+            #print-area .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 10px; margin-bottom: 14px; }
+            #print-area .header .logo img { height: 40px; object-fit: contain; }
+            #print-area .doc-info { text-align: right; font-size: 13px; color: #475569; }
+            #print-area .title-section { text-align: center; margin-bottom: 12px; }
+            #print-area .title-section h1 { font-size: 24px; font-weight: 700; color: #0f172a; letter-spacing: -0.5px; margin: 0 0 4px; }
+            #print-area .title-section p { font-size: 13px; color: #475569; margin: 0; }
+            #print-area .overview-slim { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; background: #f8fafc !important; border: 1px solid #94a3b8; border-radius: 6px; padding: 9px 16px; margin-bottom: 12px; font-size: 13.5px; word-break: keep-all; }
+            #print-area .overview-slim div { display: flex; gap: 8px; }
+            #print-area .overview-slim .label { font-weight: 700; color: #004098; white-space: nowrap; }
+            #print-area table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 13.5px; table-layout: fixed; border: 2px solid #1e293b; }
+            #print-area th, #print-area td { border: 1px solid #1e293b; padding: 8px 12px; vertical-align: top; word-break: keep-all; }
+            #print-area th { background: #f8fafc !important; color: #1e293b; font-weight: 700; text-align: center; font-size: 14px; padding: 8px; }
+            #print-area tr, #print-area td { page-break-inside: avoid; break-inside: avoid; }
+            #print-area .col-date { width: 14%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; }
+            #print-area .col-desc { width: 70%; }
+            #print-area .col-meal { width: 16%; text-align: center; vertical-align: middle; }
+            #print-area .col-item { width: 17%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; color: #004098; }
+            #print-area .col-body { width: 83%; line-height: 1.45; }
+            #print-area .day-divider td { border-top: 2px solid #1e293b !important; }
+            #print-area .time-flow { margin-bottom: 3px; font-weight: 500; }
+            #print-area .time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 5px; }
+            #print-area .highlight { font-weight: 700; color: #0f172a; }
+            #print-area .desc-list { list-style: none; margin: 3px 0; padding-left: 5px; }
+            #print-area .desc-list li { position: relative; padding-left: 14px; margin-bottom: 1px; line-height: 1.45; }
+            #print-area .desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: #004098; }
+            #print-area .col-body .desc-list { margin: 0; }
+            #print-area .col-body .desc-list li { margin-bottom: 2px; }
+            #print-area .hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 6px 0 5px; }
+            #print-area .hotel-info { font-size: 13.5px; color: #0f172a; }
+            #print-area .hotel-info i { color: #004098; margin-right: 6px; }
+            #print-area .meal-wrapper { display: flex; flex-direction: column; gap: 8px; justify-content: center; text-align: left; padding-left: 5px; }
+            #print-area .meal-simple { display: flex; align-items: flex-start; font-size: 14px; color: #1e293b; line-height: 1.4; }
+            #print-area .meal-simple strong { color: #004098; margin-right: 4px; width: 22px; flex-shrink: 0; }
+            #print-area .remarks { font-size: 12.5px; color: #64748b; text-align: right; font-weight: 500; margin-bottom: 8px; }
+            #print-area .print-qr-panel { display: flex; gap: 14px; align-items: center; border: 1px solid #94a3b8; border-radius: 6px; padding: 6px 14px; background: #f8fafc !important; margin-bottom: 4px; }
+            #print-area .print-qr-panel img { width: 76px; height: 76px; flex-shrink: 0; background: #fff; }
+            #print-area .print-qr-panel h3 { font-size: 14px; font-weight: 700; color: #004098; margin: 0 0 4px; }
+            #print-area .print-qr-panel p { font-size: 12.5px; line-height: 1.45; color: #334155; margin: 0 0 2px; }
+            #print-area .footer-box { margin-top: 8px; padding-top: 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-top: 1px solid #e2e8f0; }
+            #print-area .brand-link { font-size: 12px; color: #6c757d; text-decoration: none; }
+            #print-area .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 15px; }
+            #print-area .manager-info .names { color: #0f172a; font-weight: 700; font-size: 15px; }
         }
     </style>
 </head>
@@ -517,7 +519,7 @@
                 <p class="text-slate-500 text-sm mt-1">1기·2기 동일 골격 · 학교급에 맞춰 난이도만 조정합니다.</p>
             </div>
             <div class="text-center sm:text-right shrink-0 no-print">
-                <button type="button" onclick="handlePrint()" class="inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md hover:bg-slate-700 transition"><i class="fa-solid fa-print"></i> 일정표 인쇄하기</button>
+                <button type="button" onclick="handlePrint()" class="inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md hover:bg-slate-700 transition"><i class="fa-solid fa-print"></i> 제안서(요약) 인쇄하기</button>
                 <p class="md:hidden mt-2 text-xs text-slate-500 leading-relaxed">모바일(카카오톡 등)에서는<br>인쇄가 어려울 수 있어요.<br>다른 브라우저나 PC에서 열어 주세요.</p>
             </div>
         </div>
@@ -1069,123 +1071,124 @@
     </div>
 </div>
 
-<!-- 인쇄용 (A4 2페이지) -->
+<!-- 인쇄용 제안서(요약) · 투어메이커 표준 일정표양식 (A4 2페이지) -->
 <div id="print-area">
-    <div class="print-page print-page-break">
-        <div class="std-header">
-            <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커"></div>
-            <div class="std-doc-info">수신: 강원랜드 희망재단 · 1/2</div>
+    <div class="page-container page-break">
+        <div class="header">
+            <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커 로고"></div>
+            <div class="doc-info">문서번호: TM-270726-KL · 1/2</div>
         </div>
-        <div class="std-title">
-            <h1>폐광지역 청소년 글로벌 영어캠프 3박 4일 일정표 (안)</h1>
-            <p>From Coal Road to Global Road — 강원랜드 희망재단 교육 사회공헌 제안 · ㈜투어메이커</p>
+        <div class="title-section">
+            <h1>[강원랜드 희망재단] 폐광지역 청소년 글로벌 영어캠프 제안서(요약)</h1>
         </div>
-        <div class="std-overview">
-            <div><span class="label">운영(안)</span> 1기 중등 2027.07.26(월)~07.29(목) · 2기 초등 2027.08.02(월)~08.05(목)</div>
-            <div><span class="label">장소</span> 하이원 리조트 (강원랜드)</div>
+        <div class="overview-slim">
+            <div><span class="label">운영(안)</span> 1기 중등 2027. 07. 26 (월) ~ 07. 29 (목) · 2기 초등 2027. 08. 02 (월) ~ 08. 05 (목)</div>
+            <div><span class="label">장소</span> 하이원 리조트</div>
             <div><span class="label">대상</span> 태백·정선·영월·삼척 학생</div>
         </div>
-        <table class="std-table">
-            <thead><tr><th class="col-date">일자</th><th class="col-desc">상세 일정</th><th class="col-meal">식사</th></tr></thead>
+        <table>
+            <thead><tr><th class="col-item">구분</th><th class="col-body">주요 내용</th></tr></thead>
             <tbody>
-                <tr>
-                    <td class="col-date">1일차<br>월</td>
-                    <td class="col-desc">
-                        <div class="time-flow"><span class="time-tag">오전</span> 시·군 거점 집결 → 전용버스로 하이원 이동 · 입소식 · 오리엔테이션</div>
-                        <ul class="desc-list">
-                            <li>말하기 레벨 체크 · 반 편성 · <span class="highlight">English Passport</span> 배부</li>
-                            <li>원어민 수업 「Who am I? Where am I from?」</li>
-                            <li><span class="highlight">Mini-Olympics 개막</span> — 팀명·깃발 디자인 · Icebreaker Relay</li>
-                            <li>저녁: Kahoot! 퀴즈 나이트 · 영어 일기 · 야간 안전교육</li>
-                        </ul>
-                        <hr class="hotel-divider"><div class="hotel-info"><strong>숙박 : 하이원 리조트 (강원랜드 협의 지정)</strong></div>
-                    </td>
-                    <td class="col-meal"><div class="meal-simple"><strong>조:</strong>가정<br><strong>중:</strong>단체식<br><strong>석:</strong>단체식</div></td>
-                </tr>
-                <tr>
-                    <td class="col-date">2일차<br>화</td>
-                    <td class="col-desc">
-                        <div class="time-flow"><span class="time-tag">오전</span> <span class="highlight">실전 영어 부스 순환</span></div>
-                        <ul class="desc-list">
-                            <li>공항 입국심사 · 레스토랑 · 약국 · 호텔 체크인 · Writing Wall · 폐광지역 O/X · Camera Studio</li>
-                            <li>오후: <span class="highlight">삼탄아트마인</span> Field Mission — 조별 영어 현장 조사</li>
-                            <li>Project Planning (발표 주제·역할 확정) · 저녁 English Movie Night</li>
-                        </ul>
-                        <hr class="hotel-divider"><div class="hotel-info"><strong>숙박 : 상동</strong></div>
-                    </td>
-                    <td class="col-meal"><div class="meal-simple"><strong>조:</strong>조식<br><strong>중:</strong>단체식<br><strong>석:</strong>단체식</div></td>
-                </tr>
-                <tr>
-                    <td class="col-date">3일차<br>수</td>
-                    <td class="col-desc">
-                        <div class="time-flow"><span class="time-tag">오전</span> <span class="highlight">Hometown Project Studio</span></div>
-                        <ul class="desc-list">
-                            <li>Foreigner Interview · Quiz Builder · Pamphlet Creation 부스 순환</li>
-                            <li>오후: <span class="highlight">하늘길(운탄고도)</span> English Nature Walk (우천 시 실내 대체)</li>
-                            <li>Mini-Olympics 결승 라운드 · 저녁 Farewell Night · 발표 리허설</li>
-                        </ul>
-                        <hr class="hotel-divider"><div class="hotel-info"><strong>숙박 : 상동</strong></div>
-                    </td>
-                    <td class="col-meal"><div class="meal-simple"><strong>조:</strong>조식<br><strong>중:</strong>단체식<br><strong>석:</strong>단체식</div></td>
-                </tr>
-                <tr>
-                    <td class="col-date">4일차<br>목</td>
-                    <td class="col-desc">
-                        <div class="time-flow"><span class="time-tag">오전</span> 퇴실 준비 · 발표 리허설</div>
-                        <ul class="desc-list">
-                            <li><span class="highlight">「Global Ambassador」 최종 영어 발표</span> — 우리 고장 영어 소개 · 원어민 피드백</li>
-                            <li>수료식 — 개별 수료증 · 미니올림픽 최종 점수 공개 · 단체 사진</li>
-                            <li>중식 후 전용버스로 시·군 거점 귀가 · 보호자 인계</li>
-                        </ul>
-                    </td>
-                    <td class="col-meal"><div class="meal-simple"><strong>조:</strong>조식<br><strong>중:</strong>단체식<br><strong>석:</strong>가정</div></td>
-                </tr>
+                <tr><td class="col-item">사업명 (가칭)</td><td class="col-body"><span class="highlight">2027 KL 하이원 글로벌 영어캠프</span> — From Coal Road to Global Road</td></tr>
+                <tr><td class="col-item">제안 배경</td><td class="col-body"><ul class="desc-list"><li>태백시 교육과 협의: 외부 학생 모객형이 아닌 <span class="highlight">지역 학생을 위한 영어 프로그램</span> 필요</li><li>해외·수도권 캠프는 비용·거리 부담으로 폐광지역 학생 참여가 어려움</li><li>하이원 리조트의 숙박·회의·식사 인프라를 교육 공간으로 바로 활용 가능</li></ul></td></tr>
+                <tr><td class="col-item">사업 목표</td><td class="col-body"><ul class="desc-list"><li>폐광지역 학생의 <span class="highlight">영어 의사소통 능력과 자신감 향상</span></li><li>사전·사후 말하기 레벨 체크로 성장 측정</li><li>여름·겨울방학 연 2회 정례화 → 희망재단 대표 교육 사회공헌 프로그램</li></ul></td></tr>
+                <tr><td class="col-item">운영 개요</td><td class="col-body"><ul class="desc-list"><li>대상: 폐광지역 4개 시·군 초등 5·6학년 및 중학생 (취약계층 우선 선발 쿼터)</li><li>방식: 3박 4일 원어민 몰입형 · 소규모 분반 · 시·군 거점 전용버스 이동</li><li>1기 중등 · 2기 초등 동일 골격, 학교급에 맞춰 난이도 조정</li></ul></td></tr>
+                <tr><td class="col-item">프로그램 구성</td><td class="col-body"><ul class="desc-list"><li><span class="highlight">실전 영어 부스</span> — 공항·레스토랑·약국·호텔 롤플레이 · Writing Wall · Camera Studio</li><li><span class="highlight">Hometown Project</span> — 삼탄아트마인·운탄고도 현장 조사 · 인터뷰 · 영어 팜플렛</li><li><span class="highlight">Mini-Olympics</span> — 고정 4개 팀 대항 영어 게임 · 최종 「Global Ambassador」 발표</li></ul></td></tr>
+                <tr><td class="col-item">운영 역량</td><td class="col-body"><ul class="desc-list"><li>㈜투어메이커 · 큐비글로벌: 2026 교육청 위탁 영어캠프(학교 방문형 · 호텔 숙박형) 수행</li><li>총괄 디렉터 Andrew Regan — 커리큘럼 감수 · 발표 피드백 · 수료식</li></ul></td></tr>
+                <tr><td class="col-item">재원 구조 (안)</td><td class="col-body"><ul class="desc-list"><li>강원랜드 희망재단 사업비(프로그램 운영) + 하이원 리조트 시설 협조(숙박·회의실·식사)</li><li>참가 가정 자부담 없음 · 세부 산출내역서는 규모·기수 확정 후 별도 제출</li></ul></td></tr>
+                <tr><td class="col-item">안전 체계</td><td class="col-body"><ul class="desc-list"><li>야간 안전요원 상주 · 응급처치 인력 · 상해·배상책임보험 · 운영 인력 경력 조회</li><li>남녀 층 분리 · 카지노 영업장과 분리된 청소년 동선 · 우천·폭염 실내 Plan B</li></ul></td></tr>
+                <tr><td class="col-item">성과 관리</td><td class="col-body"><ul class="desc-list"><li>영어 자신감 설문 · 말하기 루브릭 · 학생·학부모·학교 만족도 · 결과물 아카이브</li><li>캠프 종료 후 결과 보고서 · 정산 보고서 · 홍보 콘텐츠 제출</li></ul></td></tr>
+                <tr><td class="col-item">추진 일정</td><td class="col-body"><span style="white-space:nowrap">2026.12~2027.03 협의·사업 반영</span> → <span style="white-space:nowrap">2027.04~06 모집·준비</span> → <span style="white-space:nowrap">2027.07~08 파일럿 운영</span> → <span style="white-space:nowrap">2027 하반기~ 정례화</span></td></tr>
             </tbody>
         </table>
-        <div class="remarks">※ 제안 단계의 안이며, 학사일정·시설 배정·기상 여건에 따라 조정될 수 있습니다.</div>
+        <div class="remarks">※ 본 제안은 협의 단계의 안이며, 금액·규모 등 세부 사항은 별도 산출내역서로 제출합니다.</div>
         <div class="footer-box">
             <span class="brand-link">[System Powered by TOURMAKER]</span>
-            <div class="manager-info">담당자 : 이재명 010-9443-7881, 조혁 010-4249-4026</div>
+            <div class="manager-info"><div class="names">담당자 : 이재명 010-9443-7881, 조혁 010-4249-4026</div></div>
         </div>
     </div>
-
-    <div class="print-page">
-        <div class="std-header">
-            <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커"></div>
-            <div class="std-doc-info">수신: 강원랜드 희망재단 · 2/2</div>
+    <div class="page-container">
+        <div class="header">
+            <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커 로고"></div>
+            <div class="doc-info">문서번호: TM-270726-KL · 2/2</div>
         </div>
-        <div class="std-title"><h1>제안 핵심 요약 · 캠프 준비물</h1></div>
-        <p class="print-section-title">제안 핵심</p>
-        <div class="print-box-grid">
-            <div class="print-box"><strong>지역 학생 전용</strong><br>폐광지역 4개 시·군 학생 대상 · 취약계층 우선 선발 쿼터 · 참가 가정 자부담 없음(안)</div>
-            <div class="print-box"><strong>검증된 운영 모델</strong><br>2026 교육청 위탁 영어캠프(학교 방문형 · 호텔 숙박형) 운영 구조 적용</div>
-            <div class="print-box"><strong>강원랜드 시설 활용</strong><br>숙박·회의실·식사 현물 지원 시 사업비가 원어민·교구 등 교육 품질에 집중</div>
-            <div class="print-box"><strong>측정 가능한 어학능력 성과</strong><br>사전·사후 자신감 설문 · 말하기 루브릭 · 만족도 · 결과물 아카이브 · 정산 보고</div>
+        <div class="title-section">
+            <h1>[강원랜드 희망재단] 폐광지역 청소년 글로벌 영어캠프 3박 4일 일정표(안)</h1>
         </div>
-        <p class="print-section-title">안전 체계</p>
-        <div class="print-box" style="margin-bottom:6px">야간 안전요원 상주 · 응급처치 인력 · 상해·배상책임보험 · 운영 인력 경력 조회 · 남녀 층 분리 · 카지노 영업장과 분리된 청소년 동선 · 우천·폭염 실내 Plan B</div>
-        <p class="print-section-title">캠프 준비물</p>
-        <div class="print-check-grid">
-            <div class="print-check-item"><span class="print-check-box"></span><span>참가 동의서 · 건강 조사서 (사전 제출)</span></div>
-            <div class="print-check-item"><span class="print-check-box"></span><span>학생증 또는 신분 확인 자료</span></div>
-            <div class="print-check-item"><span class="print-check-box"></span><span>여름 옷 · 얇은 겉옷 (고원 아침·저녁 선선)</span></div>
-            <div class="print-check-item"><span class="print-check-box"></span><span>편한 운동화 · 모자 (하늘길·미니올림픽)</span></div>
-            <div class="print-check-item"><span class="print-check-box"></span><span>개인 상비약 · 세면도구</span></div>
-            <div class="print-check-item"><span class="print-check-box"></span><span>개인 텀블러 (일회용 컵 미제공)</span></div>
-            <div class="print-check-item"><span class="print-check-box"></span><span>휴대폰 · 충전기 (인터뷰 촬영용)</span></div>
-            <div class="print-check-item"><span class="print-check-box"></span><span>필기구 · 우산</span></div>
+        <div class="overview-slim">
+            <div><span class="label">운영(안)</span> 1기 중등 2027. 07. 26 (월) ~ 07. 29 (목) · 2기 초등 2027. 08. 02 (월) ~ 08. 05 (목)</div>
+            <div><span class="label">장소</span> 하이원 리조트</div>
+            <div><span class="label">대상</span> 태백·정선·영월·삼척 학생</div>
         </div>
+        <table>
+            <thead><tr><th class="col-date">일자</th><th class="col-desc">상세 일정 및 프로그램 내용</th><th class="col-meal">식사</th></tr></thead>
+            <tbody>
+            <tr class="day-divider">
+                <td class="col-date"><strong>1일차</strong><br>7/26 (월)<br>8/2 (월)</td>
+                <td class="col-desc">
+                    <div class="time-flow"><span class="time-tag">오전</span> 시·군 거점 집결 → 전용버스로 <span class="highlight">하이원 리조트</span> 이동</div>
+                    <ul class="desc-list">
+                        <li>입소식 · 오리엔테이션 · 말하기 레벨 체크 · 반 편성 · <span class="highlight">English Passport</span> 배부</li>
+                        <li>원어민 수업 「Who am I? Where am I from?」</li>
+                        <li><span class="highlight">Mini-Olympics 개막</span> — 팀명·깃발 디자인 · Icebreaker Relay</li>
+                        <li>저녁: Kahoot! 퀴즈 나이트 · 영어 일기 · 야간 안전교육</li>
+                    </ul>
+                    <hr class="hotel-divider"><div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>숙박 : 하이원 리조트 (강원랜드 협의 지정)</strong></div>
+                </td>
+                <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong><div>가정</div></div><div class="meal-simple"><strong>중:</strong><div>단체식</div></div><div class="meal-simple"><strong>석:</strong><div>단체식</div></div></div></td>
+            </tr>
+            <tr class="day-divider">
+                <td class="col-date"><strong>2일차</strong><br>7/27 (화)<br>8/3 (화)</td>
+                <td class="col-desc">
+                    <div class="time-flow"><span class="time-tag">오전</span> <span class="highlight">실전 영어 부스 순환</span></div>
+                    <ul class="desc-list">
+                        <li>공항 입국심사 · 레스토랑 · 약국 · 호텔 체크인 · Writing Wall · 폐광지역 O/X · Camera Studio</li>
+                        <li>오후: <span class="highlight">삼탄아트마인</span> Field Mission — 조별 영어 현장 조사</li>
+                        <li>Project Planning (발표 주제·역할 확정) · 저녁 English Movie Night</li>
+                    </ul>
+                    <hr class="hotel-divider"><div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>숙박 : 하이원 리조트 (강원랜드 협의 지정)</strong></div>
+                </td>
+                <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong><div>호텔식</div></div><div class="meal-simple"><strong>중:</strong><div>단체식</div></div><div class="meal-simple"><strong>석:</strong><div>단체식</div></div></div></td>
+            </tr>
+            <tr class="day-divider">
+                <td class="col-date"><strong>3일차</strong><br>7/28 (수)<br>8/4 (수)</td>
+                <td class="col-desc">
+                    <div class="time-flow"><span class="time-tag">오전</span> <span class="highlight">Hometown Project Studio</span></div>
+                    <ul class="desc-list">
+                        <li>Foreigner Interview · Quiz Builder · Pamphlet Creation 부스 순환</li>
+                        <li>오후: <span class="highlight">하늘길(운탄고도)</span> English Nature Walk (우천 시 실내 대체)</li>
+                        <li>Mini-Olympics 결승 라운드 · 저녁 Farewell Night · 발표 리허설</li>
+                    </ul>
+                    <hr class="hotel-divider"><div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>숙박 : 하이원 리조트 (강원랜드 협의 지정)</strong></div>
+                </td>
+                <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong><div>호텔식</div></div><div class="meal-simple"><strong>중:</strong><div>단체식</div></div><div class="meal-simple"><strong>석:</strong><div>단체식</div></div></div></td>
+            </tr>
+            <tr class="day-divider">
+                <td class="col-date"><strong>4일차</strong><br>7/29 (목)<br>8/5 (목)</td>
+                <td class="col-desc">
+                    <div class="time-flow"><span class="time-tag">오전</span> 퇴실 준비 · 발표 리허설</div>
+                    <ul class="desc-list">
+                        <li><span class="highlight">「Global Ambassador」 최종 영어 발표</span> — 우리 고장 영어 소개 · 원어민 피드백</li>
+                        <li>수료식 — 개별 수료증 · 미니올림픽 최종 점수 공개 · 단체 사진</li>
+                    </ul>
+                    <div class="time-flow"><span class="time-tag">오후</span> 중식 후 전용버스로 시·군 거점 귀가 · 보호자 인계</div>
+                </td>
+                <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong><div>호텔식</div></div><div class="meal-simple"><strong>중:</strong><div>단체식</div></div><div class="meal-simple"><strong>석:</strong><div>가정</div></div></div></td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="remarks">※ 상기 일정은 제안 단계의 안이며, 학사일정·시설 배정·기상 여건에 따라 다소 변경될 수 있습니다.<br>※ 1기·2기 동일 골격으로 운영하며, 학교급에 맞춰 수업 난이도를 조정합니다.</div>
         <div class="print-qr-panel">
             <img src="assets/images/guidebook-qr.png" alt="스마트 가이드북 QR코드">
             <div>
-                <h3>스마트 가이드북</h3>
+                <h3>디지털 제안서 (스마트 가이드북)</h3>
                 <p>스마트폰으로 스캔하면 스마트 가이드북을 열 수 있습니다.</p>
-                <p class="print-qr-url">https://indadady.github.io/270000_KL_Englishcamp/</p>
+                <p><strong>https://indadady.github.io/270000_KL_Englishcamp/</strong></p>
             </div>
         </div>
         <div class="footer-box">
-            <span class="brand-link">[System Powered by TOURMAKER] · © 2026 ㈜투어메이커 · tourmaker.kr</span>
-            <div class="manager-info">담당자 : 이재명 010-9443-7881, 조혁 010-4249-4026</div>
+            <span class="brand-link">[System Powered by TOURMAKER]</span>
+            <div class="manager-info"><div class="names">담당자 : 이재명 010-9443-7881, 조혁 010-4249-4026</div></div>
         </div>
     </div>
 </div>
@@ -1219,7 +1222,7 @@ function handlePrint() {
     }
     window.print();
 }
-const PRINT_FILENAME = '270726_정선_일정표';
+const PRINT_FILENAME = '270726_정선_제안서요약';
 const PAGE_TITLE = document.title;
 window.addEventListener('beforeprint', () => { document.title = PRINT_FILENAME; });
 window.addEventListener('afterprint', () => { document.title = PAGE_TITLE; });
