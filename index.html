@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JLH9GD9SVR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="tm-copyright" content="C-2026-059022">
+    <!-- TM-IP-REG:C-2026-059022 | TourMaker Smart Guidebook | Unauthorized reproduction prohibited -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강원랜드 ESG 사회공헌 제안 | 폐광지역 청소년 글로벌 영어캠프 | 투어메이커</title>
+    <meta name="description" content="강원랜드 ESG정책팀 제안 — 태백·정선·영월·삼척 폐광지역 학생을 위한 3박 4일 하이원 영어캠프. 인천교육청 영어캠프 운영 모델 기반 사회공헌 프로그램.">
+    <meta property="og:title" content="강원랜드 폐광지역 청소년 글로벌 영어캠프 제안서">
+    <meta property="og:description" content="2027 여름방학 · 하이원 리조트 3박 4일 · 태백·정선·영월·삼척 학생을 위한 사회공헌 영어캠프">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://indadady.github.io/270000_KL_Englishcamp/">
+    <meta property="og:image" content="https://indadady.github.io/270000_KL_Englishcamp/assets/images/og-thumb.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="하이원 정상 전경 — 폐광지역 청소년 글로벌 영어캠프">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://indadady.github.io/270000_KL_Englishcamp/assets/images/og-thumb.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root { --tm: #004098; --tm-dark: #002d6b; --accent: #e85d26; --forest: #1a3d32; --coal: #1f2937; }
+        body { font-family: 'Noto Sans KR', sans-serif; color: #1e293b; background: #f8fafc; word-break: keep-all; line-height: 1.7; }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(17,24,39,.86) 0%, rgba(26,61,50,.72) 45%, rgba(0,64,152,.78) 100%),
+                url('assets/images/hero.jpg') center 55%/cover no-repeat;
+        }
+        section { scroll-margin-top: 72px; }
+        body.event-day section { scroll-margin-top: 140px; }
+        .phase-card { border-left: 4px solid var(--tm); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .animate-fade-in-up { animation: fadeInUp .8s ease-out forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes lockShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+        .shake { animation: lockShake .45s ease-in-out; }
+        body.tm-secure-select { -webkit-user-select: none; user-select: none; }
+        body.tm-secure-select input, body.tm-secure-select textarea { -webkit-user-select: text; user-select: text; }
+        .ratio-bar { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+        .ratio-bar > span { display: block; height: 100%; border-radius: 999px; }
+
+        #map { height: 520px; width: 100%; border-radius: 1rem; z-index: 10; }
+        @media (min-width: 768px) { #map { height: 600px; } }
+        @media (max-width: 768px) { #map { height: 440px; } }
+        .custom-icon { background: transparent; border: none; }
+        .map-pin-wrap { display: flex; flex-direction: column; align-items: center; }
+        .map-pin-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; border: 2px solid rgba(255,255,255,.95); box-shadow: 0 8px 16px rgba(15,23,42,.18); }
+        .map-pin-label { margin-top: 3px; background: rgba(255,255,255,.96); color: #0f172a; font-size: 10px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; padding: 2px 6px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(15,23,42,.12); }
+        .map-bus { font-size: 22px; line-height: 1; transform-origin: center center; display: inline-block; filter: drop-shadow(0 4px 8px rgba(15,23,42,.35)); }
+        .leaflet-control-zoom { display: none !important; }
+        .map-zoom-btns { position: absolute; left: 12px; bottom: 14px; z-index: 450; display: flex; flex-direction: column; gap: 6px; }
+        .map-zoom-btns button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.96); color: #0f172a; font-size: 18px; font-weight: 800; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
+        .map-zoom-btns button:active { transform: scale(.96); }
+        #map-distance { min-width: 8.5rem; max-width: 14rem; }
+        .leaflet-tooltip.custom-map-tooltip { background-color: rgba(255,255,255,.95) !important; border: 1px solid #e2e8f0 !important; border-radius: .75rem !important; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1) !important; font-family: 'Noto Sans KR', sans-serif; padding: 6px 12px; white-space: nowrap; }
+
+        @media screen { #print-area { display: none !important; } }
+        @media print {
+            @page { size: A4 portrait; margin: 12mm 10mm; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            html, body { background: #fff !important; color: #1e293b !important; }
+            body > *:not(#print-area) { display: none !important; }
+            #print-area, #print-area * { font-family: 'Noto Sans KR', sans-serif; box-sizing: border-box; }
+            #print-area { display: block !important; width: 100%; }
+            .print-page { display: block; width: 100%; }
+            .print-page-break { page-break-after: always; break-after: page; }
+            .std-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 8px; margin-bottom: 10px; }
+            .std-header img { height: 36px; object-fit: contain; }
+            .std-doc-info { text-align: right; font-size: 12px; color: #475569; font-weight: 500; }
+            .std-title { text-align: center; margin-bottom: 8px; }
+            .std-title h1 { font-size: 18px; font-weight: 700; color: #0f172a; margin: 0; letter-spacing: -0.5px; line-height: 1.3; }
+            .std-title p { font-size: 12px; color: #475569; margin: 4px 0 0; }
+            .std-overview { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 7px 14px; margin-bottom: 8px; font-size: 12px; }
+            .std-overview div { display: flex; gap: 6px; }
+            .std-overview .label { font-weight: 700; color: #004098; }
+            .std-table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 8px; }
+            .std-table th { border: 1px solid #1e293b !important; background: #f8fafc !important; font-weight: 700; text-align: center; padding: 6px !important; color: #1e293b; font-size: 12.5px; }
+            .std-table td { border: 1px solid #1e293b !important; padding: 6px 9px !important; vertical-align: top; word-break: keep-all; line-height: 1.45; }
+            .std-table tbody tr, .std-table td { page-break-inside: avoid; break-inside: avoid; }
+            .col-date { width: 11%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle !important; }
+            .col-desc { width: 75%; }
+            .col-meal { width: 14%; text-align: left; vertical-align: middle !important; }
+            .time-flow { margin-bottom: 2px; font-weight: 500; }
+            .time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 5px; min-width: 34px; }
+            .highlight { font-weight: 700; color: #0f172a; }
+            .desc-list { list-style: none; margin: 3px 0 !important; padding-left: 4px; }
+            .desc-list li { position: relative; padding-left: 12px; margin-bottom: 1px !important; line-height: 1.4; }
+            .desc-list li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 5px; color: #004098; }
+            .hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 5px 0 4px; }
+            .hotel-info { font-size: 11.5px; color: #0f172a; }
+            .meal-simple { font-size: 11.5px; line-height: 1.5; }
+            .meal-simple strong { color: #004098; margin-right: 3px; }
+            .remarks { font-size: 11px; color: #64748b; text-align: right; font-weight: 500; margin: 0 0 6px; }
+            .footer-box { margin-top: 8px; padding-top: 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-top: 1px solid #e2e8f0; }
+            .brand-link { font-size: 11px; color: #6c757d; text-decoration: none; }
+            .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; font-size: 12.5px; font-weight: 700; color: #0f172a; }
+            .print-section-title { font-size: 13.5px; font-weight: 800; color: #004098; margin: 10px 0 6px; border-left: 4px solid #004098; padding-left: 8px; }
+            .print-box-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-bottom: 6px; }
+            .print-box { border: 1px solid #94a3b8; border-radius: 6px; padding: 7px 10px; font-size: 11.5px; line-height: 1.45; background: #fff !important; }
+            .print-box strong { color: #004098; }
+            .print-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 2px 0 8px; }
+            .print-check-item { display: flex; align-items: center; gap: 8px; font-size: 11.5px; line-height: 1.35; border: 1px solid #94a3b8; border-radius: 6px; padding: 7px 10px; background: #fff !important; }
+            .print-check-box { width: 13px; height: 13px; border: 1.5px solid #004098; border-radius: 3px; flex-shrink: 0; }
+            .print-qr-panel { display: flex; gap: 14px; align-items: center; border: 2px solid #004098; border-radius: 10px; padding: 10px 14px; background: #f8fafc !important; margin-top: 8px; }
+            .print-qr-panel img { width: 112px; height: 112px; flex-shrink: 0; border: 1px solid #e2e8f0; background: #fff; }
+            .print-qr-panel h3 { font-size: 14px; font-weight: bold; color: #004098; margin: 0 0 4px; }
+            .print-qr-panel p { font-size: 11.5px; line-height: 1.45; color: #334155; margin: 0 0 4px; }
+            .print-qr-url { font-size: 11px; font-weight: bold; color: #0f172a; word-break: break-all; }
+        }
+    </style>
+</head>
+<body class="antialiased tm-secure-select">
+
+<!-- [Security Lock Modal] 캠프 시작 2주 전 자동 해제 · 힌트는 형식 예시만 -->
+<div id="guidebook-lock-modal" class="fixed inset-0 z-[999] hidden items-center justify-center bg-slate-900/90 backdrop-blur-md px-4 no-print" role="dialog" aria-modal="true" aria-labelledby="guidebook-lock-title">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 md:p-8 shadow-2xl text-center border border-slate-100 animate-fade-in-up">
+        <div class="w-16 h-16 bg-blue-50 text-[#004098] rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        <h3 id="guidebook-lock-title" class="text-xl font-bold text-slate-800 mb-1">보안 접속 인증</h3>
+        <p class="text-xs text-slate-500 mb-6 leading-relaxed">
+            본 제안서는 저작권 및 사업 아이디어 보호를 위해<br>
+            비밀번호 인증 후 열람할 수 있습니다.<br>
+            <span class="text-xs font-bold text-[#004098] mt-1 block">💡 담당자가 안내드린 4자리 비밀번호를 입력해 주세요.</span>
+        </p>
+        <div class="space-y-3">
+            <input type="password" id="lock-password-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="비밀번호 4자리 입력" class="w-full text-center tracking-widest text-lg font-bold border-2 border-slate-200 focus:border-[#004098] rounded-2xl px-4 py-3 outline-none transition" aria-label="비밀번호 4자리">
+            <button type="button" onclick="verifyGuidebookPassword()" class="w-full bg-[#004098] hover:bg-[#002d6b] text-white font-bold py-3.5 rounded-2xl shadow-md transition text-sm">
+                제안서 열람하기
+            </button>
+        </div>
+        <p id="lock-error-msg" class="text-xs text-rose-600 font-bold mt-3 hidden">비밀번호가 일치하지 않습니다.</p>
+        <div class="mt-6 pt-4 border-t border-slate-100 text-[10px] text-slate-400">
+            [System Powered by TOURMAKER] 지적재산권 보호 구역
+        </div>
+    </div>
+</div>
+
+<header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b-2 border-[#004098] no-print">
+    <nav class="max-w-6xl mx-auto px-3 md:px-4 h-14 flex items-center gap-2">
+        <a href="https://tourmaker.kr" target="_blank" rel="noopener" class="flex items-center gap-2 shrink-0">
+            <img src="assets/images/tourmaker-logo.png" alt="Tourmaker" class="h-7">
+        </a>
+        <span id="d-day-badge" class="hidden bg-[#004098] text-white text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap shrink-0"></span>
+        <div class="flex-1 min-w-0 overflow-x-auto no-scrollbar">
+            <div class="flex items-center justify-end gap-0.5 md:gap-1 whitespace-nowrap text-sm">
+                <a href="#summary" class="px-2 py-1.5 font-bold text-slate-700 hover:text-[#004098]">요약</a>
+                <a href="#why" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">제안배경</a>
+                <a href="#value" class="px-2 py-1.5 text-emerald-700 font-bold hover:text-emerald-900">ESG가치</a>
+                <a href="#reference" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">운영실적</a>
+                <a href="#program" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">프로그램</a>
+                <a href="#schedule" class="px-2 py-1.5 font-bold text-slate-800 hover:text-[#004098]">세부일정</a>
+                <a href="#map-section" class="px-2 py-1.5 font-bold text-purple-600 hover:text-purple-800"><i class="fa-solid fa-map-location-dot mr-1"></i>동선</a>
+                <a href="#venue" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">시설·안전</a>
+                <a href="#budget" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">예산구조</a>
+                <a href="#impact" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">성과관리</a>
+                <a href="#roadmap" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">로드맵</a>
+                <a href="#organization" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">추진체계</a>
+                <a href="#english-summary" class="px-2 py-1.5 text-[#e85d26] font-bold hover:underline">EN</a>
+                <a href="#contact" class="px-2 py-1.5 text-slate-600 hover:text-[#004098]">연락처</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- 캠프 기간 당일 UI -->
+<div id="event-day-bar" class="hidden sticky top-14 z-40 bg-white/95 backdrop-blur-md border-b border-blue-100 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-2.5">
+        <div class="grid grid-cols-2 gap-2 max-w-lg mx-auto">
+            <button type="button" onclick="goToTodaySchedule()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 border-[#004098] bg-[#004098] text-white font-bold text-sm shadow-sm active:scale-95 transition">
+                <i class="fa-solid fa-calendar-day"></i> 오늘의 일정
+            </button>
+            <button type="button" onclick="goToTodayRoute()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-sm shadow-sm active:scale-95 transition">
+                <i class="fa-solid fa-route"></i> 당일 동선
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Hero -->
+<section id="home" class="hero-bg min-h-[78vh] flex items-center text-white px-4 py-20">
+    <div class="max-w-4xl mx-auto text-center animate-fade-in-up">
+        <p class="inline-block bg-[#e85d26] text-white font-bold tracking-wide text-xs sm:text-sm px-4 py-1.5 rounded-full mb-5">강원랜드 ESG정책팀 제안 · 2027 SUMMER</p>
+        <h1 class="text-4xl sm:text-6xl font-black mb-4 font-['Noto_Serif_KR'] leading-tight">
+            From Coal Road<br><span class="text-[#7dd3fc]">to Global Road</span>
+        </h1>
+        <p class="text-xl sm:text-2xl font-bold text-white mb-3">폐광지역 청소년 글로벌 영어캠프</p>
+        <p class="text-base sm:text-lg text-slate-100 max-w-2xl mx-auto mb-8 leading-relaxed">
+            광부들이 석탄을 나르던 운탄고도 아래, 하이원에서<br class="hidden sm:inline">
+            <strong>태백·정선·영월·삼척</strong> 아이들이 세계로 나아가는 첫 문장을 말합니다.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2 text-xs sm:text-sm mb-8">
+            <span class="bg-white/15 text-sky-100 px-3 py-1.5 rounded-full border border-white/25 font-semibold">하이원 리조트 3박 4일</span>
+            <span class="bg-white/15 text-sky-100 px-3 py-1.5 rounded-full border border-white/25 font-semibold">원어민 몰입형 · 소규모 분반</span>
+            <span class="bg-white/15 text-sky-100 px-3 py-1.5 rounded-full border border-white/25 font-semibold">참가 가정 자부담 없음 (안)</span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+            <a href="#summary" class="bg-[#e85d26] hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-full transition">제안 요약 보기</a>
+            <a href="#schedule" class="bg-white text-[#004098] hover:bg-blue-50 font-bold px-6 py-3 rounded-full transition">3박 4일 일정</a>
+            <a href="#english-summary" class="bg-white/15 border border-white/40 hover:bg-white/25 font-bold px-6 py-3 rounded-full transition">English Summary</a>
+        </div>
+        <p id="hero-dynamic-msg" class="hidden text-[#7dd3fc] font-bold mt-6"></p>
+        <p class="mt-10 text-sm text-slate-300">수신: 강원랜드 ESG정책팀 | 발신: ㈜투어메이커 · 큐비글로벌 협업</p>
+    </div>
+</section>
+
+<!-- Executive Summary -->
+<section id="summary" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">EXECUTIVE SUMMARY</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-8">제안 요약</h2>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5 text-slate-700 leading-relaxed text-base sm:text-lg">
+            <p>본 제안은 <strong>강원랜드 사회공헌 예산</strong>과 <strong>하이원 리조트 숙박·회의시설</strong>을 활용하여, 폐광지역 4개 시·군(<strong>태백·정선·영월·삼척</strong>) 학생에게 <strong>3박 4일 원어민 몰입형 영어캠프</strong>를 제공하는 사회공헌 프로그램입니다.</p>
+            <p>태백시 교육과와의 협의에서 확인한 방향은 분명했습니다. 외부 학생을 지역으로 모객하는 캠프가 아니라, <strong>지금 이 지역에서 자라는 학생들을 위한 영어 프로그램</strong>이 필요하다는 것입니다. 본 제안은 그 요청에 맞춰 <strong>지역 학생 전용 · 자부담 없는 · 짧고 밀도 있는</strong> 캠프로 설계했습니다.</p>
+            <p>프로그램은 ㈜투어메이커와 큐비글로벌이 2026년 <strong>인천광역시교육청 위탁 영어캠프</strong>(도서지역 영흥중학교 방문형 캠프 · 송도 숙박형 캠프)에서 실제 운영한 모델을 기반으로 하고, 원어민 총괄 디렉터 <strong>Andrew Regan</strong>의 팀 대항 미니올림픽을 더했습니다.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+            <div class="text-center p-5 bg-blue-50 rounded-2xl border border-blue-100">
+                <p class="text-2xl font-black text-[#004098]">지역 학생 전용</p>
+                <p class="text-sm font-bold mt-2">폐광지역 4개 시·군</p>
+                <p class="text-xs text-slate-500 mt-1">태백 · 정선 · 영월 · 삼척</p>
+            </div>
+            <div class="text-center p-5 bg-emerald-50 rounded-2xl border border-emerald-100">
+                <p class="text-2xl font-black text-emerald-700">3박 4일</p>
+                <p class="text-sm font-bold mt-2">참여 부담 없는 기간</p>
+                <p class="text-xs text-slate-500 mt-1">여름방학 중 월~목 (안)</p>
+            </div>
+            <div class="text-center p-5 bg-amber-50 rounded-2xl border border-amber-100">
+                <p class="text-2xl font-black text-amber-700">하이원</p>
+                <p class="text-sm font-bold mt-2">강원랜드 시설 활용</p>
+                <p class="text-xs text-slate-500 mt-1">숙박 · 회의실 · 식사</p>
+            </div>
+            <div class="text-center p-5 bg-orange-50 rounded-2xl border border-orange-100">
+                <p class="text-2xl font-black text-[#e85d26]">검증 모델</p>
+                <p class="text-sm font-bold mt-2">교육청 캠프 운영 실적</p>
+                <p class="text-xs text-slate-500 mt-1">투어메이커 · 큐비글로벌</p>
+            </div>
+        </div>
+        <div class="mt-8 overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-sm sm:text-base min-w-[560px]">
+                <tbody class="divide-y divide-slate-100">
+                    <tr><th class="bg-slate-50 p-3 text-left w-32 text-[#004098]">사업명 (가칭)</th><td class="p-3">2027 KL 하이원 글로벌 영어캠프 — <em>From Coal Road to Global Road</em></td></tr>
+                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">대상</th><td class="p-3">폐광지역 4개 시·군 초등 5·6학년 및 중학생 (교육급여·차상위·다문화·조손 가정 우선 선발 쿼터)</td></tr>
+                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">운영 (안)</th><td class="p-3"><strong>1기 중등</strong> 2027.07.26(월)~07.29(목) · <strong>2기 초등</strong> 2027.08.02(월)~08.05(목) — 학사일정 협의 후 조정</td></tr>
+                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">장소</th><td class="p-3">하이원 리조트 (강원랜드) 숙박동 · 컨벤션 회의실 — 카지노 영업장과 분리된 동선으로 지정</td></tr>
+                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">재원 구조 (안)</th><td class="p-3">강원랜드 사회공헌 예산(프로그램 운영) + 강원랜드 시설 현물(숙박·회의실·식사) · 참가 가정 자부담 없음</td></tr>
+                    <tr><th class="bg-slate-50 p-3 text-left text-[#004098]">수행</th><td class="p-3">㈜투어메이커 (주관·총괄) · 큐비글로벌 (영어캠프 SOP·원어민) · Andrew Regan (총괄 디렉터)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Why -->
+<section id="why" class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">WHY NOW · WHY HERE</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">제안 배경 — 왜 지역 학생을 위한 캠프인가</h2>
+        <p class="text-slate-600 mb-8">강원랜드는 폐광지역의 경제 회생과 주민 생활 향상을 위해 설립된 기업입니다. 그 지역의 <strong>다음 세대</strong>가 더 넓은 세상과 대화할 수 있도록 돕는 일은 설립 취지와 가장 가까운 사회공헌입니다.</p>
+        <div class="grid md:grid-cols-2 gap-5">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="w-12 h-12 bg-[#004098] text-white rounded-xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-comments"></i></div>
+                <h3 class="font-bold text-lg mb-2">태백시 교육과 협의 의견 반영</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">「외부 학생 모객형 캠프」는 관광·지역홍보 차원의 별도 사업입니다. 교육 현장이 원하는 것은 <strong>이 지역 학생들이 직접 혜택을 받는 영어 프로그램</strong>입니다. 본 제안은 참가 대상을 폐광지역 4개 시·군 학생으로 한정합니다.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="w-12 h-12 bg-emerald-600 text-white rounded-xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3 class="font-bold text-lg mb-2">영어 경험의 지역 격차</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">해외·수도권 영어캠프는 비용과 거리 때문에 폐광지역 학생에게 먼 이야기입니다. 원어민과 며칠을 함께 생활하며 영어로 말해 보는 경험을 <strong>버스로 1시간 거리</strong>에서, <strong>가정 부담 없이</strong> 제공합니다.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-calendar-check"></i></div>
+                <h3 class="font-bold text-lg mb-2">3박 4일 — 참여할 수 있는 길이</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">2주 이상 장기 캠프는 학원·가정·돌봄 일정 때문에 참여가 어렵습니다. <strong>월~목 3박 4일</strong>로 집중하면 주말 가족 일정과 겹치지 않고, 몰입 효과는 충분히 확보할 수 있습니다.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="w-12 h-12 bg-slate-700 text-white rounded-xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-hotel"></i></div>
+                <h3 class="font-bold text-lg mb-2">하드웨어는 이미 있습니다</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">별도 시설을 짓거나 빌릴 필요 없이, 강원랜드가 보유한 <strong>숙박·회의시설·단체 식사</strong> 인프라를 그대로 교육 공간으로 활용합니다. 사업비가 프로그램 품질에 집중됩니다.</p>
+            </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5 mt-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+                <h3 class="font-bold text-red-800 mb-3">AS-IS · 지금 지역 학생의 선택지</h3>
+                <ul class="text-sm text-slate-700 space-y-2">
+                    <li>· 해외·수도권 캠프 — 높은 비용, 장거리 이동, 소수만 참여</li>
+                    <li>· 학교 방과후 영어 — 원어민과 생활 속 대화 경험 부족</li>
+                    <li>· 장기 캠프 — 학원·돌봄 일정과 충돌해 참여 포기</li>
+                </ul>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6">
+                <h3 class="font-bold text-emerald-800 mb-3">TO-BE · KL 하이원 글로벌 영어캠프</h3>
+                <ul class="text-sm text-slate-700 space-y-2">
+                    <li>· 우리 지역 안 하이원 — 버스 약 30~50분, 자부담 없음</li>
+                    <li>· 원어민과 3박 4일 생활 — 식당·호텔·약국 실전 영어</li>
+                    <li>· <strong>내 고장을 영어로 소개하는 발표</strong>로 자긍심까지</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ESG value for Kangwon Land -->
+<section id="value" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-emerald-700 font-black text-xs tracking-widest">ESG VALUE FOR KANGWON LAND</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">강원랜드가 얻는 ESG 가치</h2>
+        <p class="text-slate-600 mb-8">일회성 물품·장학 지원을 넘어, <strong>매년 같은 품질로 반복 운영하고 성과를 숫자로 보고할 수 있는</strong> 대표 교육 사회공헌 프로그램입니다.</p>
+        <div class="grid md:grid-cols-3 gap-5">
+            <div class="rounded-2xl border-2 border-emerald-200 p-6 bg-emerald-50/50">
+                <p class="text-4xl font-black text-emerald-700 mb-2">S</p>
+                <h3 class="font-bold text-lg mb-3">Social · 교육 기회 균등</h3>
+                <ul class="text-sm text-slate-700 space-y-2">
+                    <li>· 폐광지역 미래세대 인재 육성</li>
+                    <li>· 취약계층 학생 우선 선발 쿼터</li>
+                    <li>· 지역 자긍심 — 「내 고장을 세계에 소개」</li>
+                    <li>· 학부모·학교·지자체와의 신뢰 관계</li>
+                </ul>
+            </div>
+            <div class="rounded-2xl border-2 border-sky-200 p-6 bg-sky-50/50">
+                <p class="text-4xl font-black text-sky-700 mb-2">E</p>
+                <h3 class="font-bold text-lg mb-3">Environment · 친환경 운영</h3>
+                <ul class="text-sm text-slate-700 space-y-2">
+                    <li>· 종이 안내문 대신 스마트 가이드북</li>
+                    <li>· 개인 텀블러 캠프 — 일회용 컵 미제공</li>
+                    <li>· 재사용 교구·양면 인쇄 원칙</li>
+                    <li>· 폐광 → 문화 재생 현장(삼탄아트마인) 학습</li>
+                </ul>
+            </div>
+            <div class="rounded-2xl border-2 border-indigo-200 p-6 bg-indigo-50/50">
+                <p class="text-4xl font-black text-indigo-700 mb-2">G</p>
+                <h3 class="font-bold text-lg mb-3">Governance · 투명한 집행</h3>
+                <ul class="text-sm text-slate-700 space-y-2">
+                    <li>· 교육청 위탁용역 수준의 항목별 정산</li>
+                    <li>· 증빙 별첨 · 실비 정산 · 예비비 별도 관리</li>
+                    <li>· 사전·사후 성과 측정과 결과 보고서</li>
+                    <li>· 지자체·교육지원청 공동 선발 절차</li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-8 bg-[#1a3d32] text-white rounded-2xl p-6 sm:p-8">
+            <h3 class="font-bold text-xl mb-2"><i class="fa-solid fa-route mr-2 text-[#7dd3fc]"></i>스토리가 있는 사회공헌</h3>
+            <p class="text-slate-200 leading-relaxed">석탄을 나르던 <strong class="text-white">운탄고도(하늘길)</strong>, 탄광이 예술관이 된 <strong class="text-white">삼탄아트마인</strong>. 폐광지역의 역사를 배경으로 학생들이 「우리 고장」을 영어로 조사·소개하는 과정 자체가 강원랜드가 지켜 온 <strong class="text-[#7dd3fc]">지역 상생의 이야기</strong>가 됩니다. 학생 발표 영상과 영어 팜플렛은 ESG 보고서·SNS 콘텐츠로 그대로 활용할 수 있습니다.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Reference -->
+<section id="reference" class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">PROVEN TRACK RECORD</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">이미 검증한 운영 모델</h2>
+        <p class="text-slate-600 mb-8">새로 실험하는 프로그램이 아닙니다. 2026년 실제 교육청 캠프에서 운영한 구조를 폐광지역 학생에 맞게 옮깁니다.</p>
+        <div class="grid md:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl p-6 border-2 border-[#004098]">
+                <span class="text-xs font-bold bg-[#004098] text-white px-3 py-1 rounded-full">2026 · 인천광역시교육청 위탁</span>
+                <h3 class="font-bold text-xl mt-3 mb-1">In the Island Camp</h3>
+                <p class="text-sm text-slate-500 mb-3">영흥중학교 방문형 세계시민교육 영어체험 캠프</p>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3"><strong>도서지역 학생에게 균등한 영어교육 기회</strong>를 주기 위한 캠프. 강당에 6개 체험 부스를 열고, 조별로 순환하며 여권형 부클릿에 도장을 받습니다.</p>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                    <span class="bg-blue-50 text-[#004098] px-2 py-1 rounded">식당 롤플레이</span><span class="bg-blue-50 text-[#004098] px-2 py-1 rounded">약국 롤플레이</span><span class="bg-blue-50 text-[#004098] px-2 py-1 rounded">호텔 체크인</span><span class="bg-blue-50 text-[#004098] px-2 py-1 rounded">영어 작문 월</span><span class="bg-blue-50 text-[#004098] px-2 py-1 rounded">지역 바로알기 O/X</span><span class="bg-blue-50 text-[#004098] px-2 py-1 rounded">카메라 스튜디오</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+                <span class="text-xs font-bold bg-slate-700 text-white px-3 py-1 rounded-full">2026 · 인천광역시교육청 위탁</span>
+                <h3 class="font-bold text-xl mt-3 mb-1">Out of the Island Camp</h3>
+                <p class="text-sm text-slate-500 mb-3">송도 호텔 숙박형 2박 3일 프로젝트 캠프</p>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3">현장 조사 → 원어민 인터뷰·퀴즈·팜플렛 부스 → <strong>조별 영어 프레젠테이션</strong> → 원어민 피드백·개별 수료증. 순위·시상 없이 모든 학생이 발표에 참여하는 구조입니다.</p>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                    <span class="bg-slate-100 text-slate-700 px-2 py-1 rounded">Foreigner Interview</span><span class="bg-slate-100 text-slate-700 px-2 py-1 rounded">Quiz Builder</span><span class="bg-slate-100 text-slate-700 px-2 py-1 rounded">Pamphlet Creation</span><span class="bg-slate-100 text-slate-700 px-2 py-1 rounded">야간 안전요원</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+                <span class="text-xs font-bold bg-[#e85d26] text-white px-3 py-1 rounded-full">Andrew Regan 설계</span>
+                <h3 class="font-bold text-xl mt-3 mb-1">Summer English Camp — Mini-Olympics</h3>
+                <p class="text-sm text-slate-500 mb-3">초등 여름영어캠프 프로그램안</p>
+                <p class="text-sm text-slate-700 leading-relaxed">오전 원어민 테마 수업 + 오후 <strong>고정 4개 팀 대항 미니올림픽</strong>. 수업 표현을 쓰는 게임과 신체 활동을 섞고, 누적 점수판으로 캠프 내내 몰입을 유지합니다.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+                <span class="text-xs font-bold bg-emerald-700 text-white px-3 py-1 rounded-full">2026 · 태백시 협의</span>
+                <h3 class="font-bold text-xl mt-3 mb-1">태백 글로벌 썸머 스쿨 제안</h3>
+                <p class="text-sm text-slate-500 mb-3">지역 기반 영어교육 설계 · 교육과 협의</p>
+                <p class="text-sm text-slate-700 leading-relaxed">지역 시설·축제와 연계한 영어 프로그램을 설계하며 <strong>「지역 학생을 위한 프로그램」</strong>이라는 현장 요구를 확인했습니다. 본 제안은 그 결론을 강원랜드 시설과 결합한 다음 단계입니다.</p>
+            </div>
+        </div>
+        <div class="mt-8 bg-blue-50 border-l-4 border-[#004098] rounded-r-2xl p-5 text-slate-700">
+            <strong class="text-[#004098]">핵심 인사이트</strong> — 영흥도(도서지역) 학생을 위해 만든 「균등한 영어교육 기회」 모델은, 지리적 접근성이 낮은 <strong>폐광지역 학생</strong>에게 그대로 옮겨 적용할 수 있습니다. 운영 매뉴얼·부스 소품·부클릿·안전 SOP가 이미 갖춰져 있어 준비 기간이 짧습니다.
+        </div>
+    </div>
+</section>
+
+<!-- Program -->
+<section id="program" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">CORE PROGRAM</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">프로그램 구성 — 3개의 축</h2>
+        <p class="text-slate-600 mb-10">교실 수업만 하는 캠프가 아닙니다. <strong>말하고(Booth) · 만들고(Project) · 움직이는(Olympics)</strong> 3개 축이 하루 안에서 번갈아 돌아갑니다.</p>
+        <div class="grid md:grid-cols-3 gap-5 mb-12">
+            <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition">
+                <span class="text-xs font-bold text-[#004098] bg-blue-50 px-3 py-1 rounded">축 1 · Real-life English</span>
+                <h3 class="font-bold text-xl mt-3 mb-2">🛂 실전 영어 부스</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">컨벤션 회의실을 공항·호텔·식당·약국으로 꾸미고, 원어민이 직원 역할을 맡습니다. 여권형 부클릿 <strong>English Passport</strong>에 부스별 도장을 모읍니다.</p>
+            </div>
+            <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition">
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded">축 2 · Hometown Project</span>
+                <h3 class="font-bold text-xl mt-3 mb-2">🗺️ 우리 고장 영어 프로젝트</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">삼탄아트마인·하늘길 현장 조사 → 원어민 인터뷰 → 퀴즈 → 영어 팜플렛 → 마지막 날 <strong>Global Ambassador 발표</strong>. 모든 학생이 자기 파트를 발표합니다.</p>
+            </div>
+            <div class="border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition">
+                <span class="text-xs font-bold text-[#e85d26] bg-orange-50 px-3 py-1 rounded">축 3 · Mini-Olympics</span>
+                <h3 class="font-bold text-xl mt-3 mb-2">🏅 팀 대항 미니올림픽</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">첫날 4개 팀을 만들어 팀명·깃발을 정하고, 영어 퀴즈·보물찾기·릴레이로 점수를 쌓습니다. 누적 점수판은 수료식에서 공개합니다.</p>
+            </div>
+        </div>
+
+        <h3 class="font-bold text-xl mb-4">축 1 · 실전 영어 부스 (영흥중 캠프 검증 구성)</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p class="font-bold">✈️ 공항 입국심사</p>
+                <p class="text-xs text-slate-500 mt-1">방문 목적·체류 기간 답하기</p>
+                <p class="text-xs text-[#004098] mt-2 font-medium">"I'm here for an English camp."</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p class="font-bold">🍔 레스토랑</p>
+                <p class="text-xs text-slate-500 mt-1">착석·주문·추가 요청·계산</p>
+                <p class="text-xs text-[#004098] mt-2 font-medium">"Can we get the bill, please?"</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p class="font-bold">💊 약국</p>
+                <p class="text-xs text-slate-500 mt-1">증상 설명·복용법 질문</p>
+                <p class="text-xs text-[#004098] mt-2 font-medium">"I have a cough and a runny nose."</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p class="font-bold">🏨 호텔 체크인</p>
+                <p class="text-xs text-slate-500 mt-1">객실·조식·와이파이 문의</p>
+                <p class="text-xs text-[#004098] mt-2 font-medium">"What time is breakfast?"</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p class="font-bold">✍️ Writing Wall</p>
+                <p class="text-xs text-slate-500 mt-1">내 고장 영어 메시지 작성·부착</p>
+                <p class="text-xs text-[#004098] mt-2 font-medium">"My hometown is famous for ___."</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p class="font-bold">⭕ 폐광지역 바로알기 O/X</p>
+                <p class="text-xs text-slate-500 mt-1">지역 상식 퀴즈 · O/X 구역 이동</p>
+                <p class="text-xs text-[#004098] mt-2 font-medium">"The Nakdong River starts in Taebaek."</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p class="font-bold">🎬 Camera Studio</p>
+                <p class="text-xs text-slate-500 mt-1">Late Night Show 형식 팀 인터뷰</p>
+                <p class="text-xs text-[#004098] mt-2 font-medium">"We represent Gangwon!"</p>
+            </div>
+            <div class="bg-[#004098] text-white rounded-xl p-4">
+                <p class="font-bold">🛂 English Passport</p>
+                <p class="text-xs text-blue-100 mt-1">부스마다 도장 · 완주 시 수료식 인증</p>
+                <p class="text-xs text-sky-200 mt-2 font-medium">"Stamp, please!"</p>
+            </div>
+        </div>
+
+        <h3 class="font-bold text-xl mb-4">축 2 · Hometown Project Studio (송도 캠프 검증 구성)</h3>
+        <div class="grid md:grid-cols-3 gap-4 mb-4">
+            <div class="rounded-2xl p-5 border border-emerald-200 bg-emerald-50/40">
+                <p class="text-xs font-bold text-emerald-700">BOOTH A</p>
+                <p class="font-bold text-lg">Foreigner Interview</p>
+                <p class="text-sm text-slate-600 mt-1">원어민에게 우리 고장에 대해 영어로 질문하고 휴대폰으로 촬영 → 답변 받아쓰기 → 발표 자료에 삽입</p>
+            </div>
+            <div class="rounded-2xl p-5 border border-emerald-200 bg-emerald-50/40">
+                <p class="text-xs font-bold text-emerald-700">BOOTH B</p>
+                <p class="font-bold text-lg">Quiz Builder</p>
+                <p class="text-sm text-slate-600 mt-1">현장 사진으로 True/False · 객관식 · Guess the Picture 퀴즈 제작, 발표 때 학생이 직접 진행</p>
+            </div>
+            <div class="rounded-2xl p-5 border border-emerald-200 bg-emerald-50/40">
+                <p class="text-xs font-bold text-emerald-700">BOOTH C</p>
+                <p class="font-bold text-lg">Pamphlet Creation</p>
+                <p class="text-sm text-slate-600 mt-1">A4 삼단 영어 팜플렛 <strong>「My Hometown Guide」</strong> 제작 · 직접 찍은 사진 출력·부착 · 스캔 후 아카이브</p>
+            </div>
+        </div>
+        <p class="text-sm text-slate-500 mb-12">※ 발표는 순위·시상 없이 원어민의 긍정 피드백과 개별 수료증으로 마무리합니다. 영어 실력과 관계없이 모든 학생이 자기 파트를 갖습니다.</p>
+
+        <h3 class="font-bold text-xl mb-4">학교급별 운영 차이 (안)</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+            <table class="w-full text-sm sm:text-base min-w-[640px]">
+                <thead class="bg-[#004098] text-white">
+                    <tr><th class="p-3 text-left w-28">구분</th><th class="p-3 text-left">1기 · 중학생</th><th class="p-3 text-left">2기 · 초등 5·6학년</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-bold">중심 활동</td><td class="p-3">프로젝트·발표 비중 확대</td><td class="p-3">게임·미니올림픽 비중 확대</td></tr>
+                    <tr><td class="p-3 font-bold">부스 난이도</td><td class="p-3">상황별 응용 표현, 즉석 질문 대응</td><td class="p-3">핵심 문장 반복, 그림 카드·제스처 활용</td></tr>
+                    <tr><td class="p-3 font-bold">최종 결과물</td><td class="p-3">조별 영어 프레젠테이션 + 인터뷰 영상</td><td class="p-3">영어 팜플렛 + 팀 쇼케이스</td></tr>
+                    <tr><td class="p-3 font-bold">테마 예시</td><td class="p-3">Coal to Culture · Global Ambassador</td><td class="p-3">Animals & Nature · Treasure Hunt · Travel</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Schedule -->
+<section id="schedule" class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-5xl mx-auto px-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div class="text-center sm:text-left">
+                <span class="text-[#004098] font-black text-xs tracking-widest">3 NIGHTS 4 DAYS</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2">세부 일정 (안)</h2>
+                <p class="text-slate-500 text-sm mt-1">1기·2기 동일 골격 · 학교급에 맞춰 난이도만 조정합니다.</p>
+            </div>
+            <div class="text-center sm:text-right shrink-0 no-print">
+                <button type="button" onclick="handlePrint()" class="inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md hover:bg-slate-700 transition"><i class="fa-solid fa-print"></i> 일정표 인쇄하기</button>
+                <p class="md:hidden mt-2 text-xs text-slate-500 leading-relaxed">모바일(카카오톡 등)에서는<br>인쇄가 어려울 수 있어요.<br>다른 브라우저나 PC에서 열어 주세요.</p>
+            </div>
+        </div>
+        <p class="text-xs text-slate-600 text-center mb-6">※ 일정은 제안 단계의 안이며, 학사일정·시설 배정·기상 여건에 따라 조정될 수 있습니다.</p>
+
+        <div class="flex overflow-x-auto no-scrollbar gap-2 mb-6 justify-start md:justify-center px-1">
+            <button class="tab-btn shrink-0 px-5 py-2.5 rounded-xl border font-bold text-sm transition" onclick="openTab(event, 'day1')">1일차 · 월</button>
+            <button class="tab-btn shrink-0 px-5 py-2.5 rounded-xl border font-bold text-sm transition" onclick="openTab(event, 'day2')">2일차 · 화</button>
+            <button class="tab-btn shrink-0 px-5 py-2.5 rounded-xl border font-bold text-sm transition" onclick="openTab(event, 'day3')">3일차 · 수</button>
+            <button class="tab-btn shrink-0 px-5 py-2.5 rounded-xl border font-bold text-sm transition" onclick="openTab(event, 'day4')">4일차 · 목</button>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+            <!-- Day 1 -->
+            <div id="day1" class="tab-content p-5 sm:p-8">
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <span class="bg-[#004098] text-white text-xs font-bold px-3 py-1 rounded-full">DAY 1 · Hello, Hometown!</span>
+                    <span class="text-xs text-slate-500">1기 7/26(월) · 2기 8/2(월)</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">오전</span><div><p class="font-bold">시·군 거점 집결 → 전용버스로 하이원 이동</p><p class="text-sm text-slate-500">태백 · 정선 · 영월 · 삼척(도계) 거점별 탑승 · 인솔 교사 동승</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">오전</span><div><p class="font-bold">입소식 · 오리엔테이션</p><p class="text-sm text-slate-500">강원랜드 환영 인사 · 디렉터 소개 · 말하기 레벨 체크 · 반 편성 · English Passport 배부</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">오후</span><div><p class="font-bold">원어민 수업 「Who am I? Where am I from?」</p><p class="text-sm text-slate-500">자기소개·우리 고장 소개 핵심 표현</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#e85d26] text-sm">오후</span><div><p class="font-bold">Mini-Olympics 개막 — 팀 빌딩</p><p class="text-sm text-slate-500">4개 팀 팀명·깃발 디자인 · Icebreaker Relay · Human Knot</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-slate-500 text-sm">저녁</span><div><p class="font-bold">객실 체크인 · Kahoot! 퀴즈 나이트 · English Diary</p><p class="text-sm text-slate-500">야간 안전교육 · 점호</p></div></div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dashed border-slate-200 text-sm text-slate-600 flex flex-wrap gap-x-6 gap-y-1">
+                    <span><strong class="text-[#004098]">식사</strong> 조: 가정 · 중: 리조트 단체식 · 석: 리조트 단체식</span>
+                    <span><strong class="text-[#004098]">숙박</strong> 하이원 리조트 (강원랜드 협의 지정)</span>
+                </div>
+            </div>
+            <!-- Day 2 -->
+            <div id="day2" class="tab-content hidden p-5 sm:p-8">
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <span class="bg-[#004098] text-white text-xs font-bold px-3 py-1 rounded-full">DAY 2 · Real-life English</span>
+                    <span class="text-xs text-slate-500">1기 7/27(화) · 2기 8/3(화)</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">오전</span><div><p class="font-bold">실전 영어 부스 순환</p><p class="text-sm text-slate-500">공항 입국심사 · 레스토랑 · 약국 · 호텔 체크인 · Writing Wall · 폐광지역 O/X · Camera Studio</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-emerald-700 text-sm">오후</span><div><p class="font-bold">Field Mission — 삼탄아트마인</p><p class="text-sm text-slate-500">탄광이 예술관이 된 현장에서 조별 영어 조사 (사진·기록·인터뷰 질문 준비)</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-emerald-700 text-sm">오후</span><div><p class="font-bold">Project Planning</p><p class="text-sm text-slate-500">조별 발표 주제 확정 · 역할 분담 · 교사 확인</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-slate-500 text-sm">저녁</span><div><p class="font-bold">English Movie Night · 감상 토론</p><p class="text-sm text-slate-500">야간 점호 · 안전요원 순찰</p></div></div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dashed border-slate-200 text-sm text-slate-600 flex flex-wrap gap-x-6 gap-y-1">
+                    <span><strong class="text-[#004098]">식사</strong> 조: 리조트 조식 · 중: 리조트 단체식 · 석: 리조트 단체식</span>
+                    <span><strong class="text-[#004098]">숙박</strong> 상동</span>
+                </div>
+            </div>
+            <!-- Day 3 -->
+            <div id="day3" class="tab-content hidden p-5 sm:p-8">
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <span class="bg-[#004098] text-white text-xs font-bold px-3 py-1 rounded-full">DAY 3 · Project & Olympics</span>
+                    <span class="text-xs text-slate-500">1기 7/28(수) · 2기 8/4(수)</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-emerald-700 text-sm">오전</span><div><p class="font-bold">Hometown Project Studio</p><p class="text-sm text-slate-500">Foreigner Interview · Quiz Builder · Pamphlet Creation 부스 순환</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-emerald-700 text-sm">오후</span><div><p class="font-bold">하늘길(운탄고도) English Nature Walk</p><p class="text-sm text-slate-500">도롱이연못 숲길 영어 미션 · 우천·폭염 시 실내 프로그램으로 대체</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#e85d26] text-sm">오후</span><div><p class="font-bold">Mini-Olympics 결승 라운드</p><p class="text-sm text-slate-500">Treasure Map Hunt · Tug-of-War · Trivia Showdown (그날 배운 표현 복습)</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-slate-500 text-sm">저녁</span><div><p class="font-bold">Farewell Night · Talent Show · 발표 리허설</p><p class="text-sm text-slate-500">조별 최종 확인 체크리스트 통과 후 취침</p></div></div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dashed border-slate-200 text-sm text-slate-600 flex flex-wrap gap-x-6 gap-y-1">
+                    <span><strong class="text-[#004098]">식사</strong> 조: 리조트 조식 · 중: 리조트 단체식 · 석: Farewell 단체식</span>
+                    <span><strong class="text-[#004098]">숙박</strong> 상동</span>
+                </div>
+            </div>
+            <!-- Day 4 -->
+            <div id="day4" class="tab-content hidden p-5 sm:p-8">
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <span class="bg-[#004098] text-white text-xs font-bold px-3 py-1 rounded-full">DAY 4 · Global Ambassador</span>
+                    <span class="text-xs text-slate-500">1기 7/29(목) · 2기 8/5(목)</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#004098] text-sm">오전</span><div><p class="font-bold">퇴실 준비 · 발표 리허설</p><p class="text-sm text-slate-500">영상·자료 재생 확인 → 발표 순서 → 발음 점검</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-emerald-700 text-sm">오전</span><div><p class="font-bold">「Global Ambassador」 최종 영어 발표</p><p class="text-sm text-slate-500">우리 고장 영어 소개 · 인터뷰 영상 · 퀴즈 · 팜플렛 · 원어민 피드백 (학부모·학교·강원랜드 초청)</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-[#e85d26] text-sm">오전</span><div><p class="font-bold">수료식</p><p class="text-sm text-slate-500">개별 수료증 · Mini-Olympics 최종 점수 공개 · 단체 사진</p></div></div>
+                    <div class="flex gap-4"><span class="w-16 shrink-0 font-bold text-slate-500 text-sm">오후</span><div><p class="font-bold">중식 후 시·군별 귀가</p><p class="text-sm text-slate-500">전용버스로 각 거점 하차 · 보호자 인계</p></div></div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dashed border-slate-200 text-sm text-slate-600 flex flex-wrap gap-x-6 gap-y-1">
+                    <span><strong class="text-[#004098]">식사</strong> 조: 리조트 조식 · 중: 리조트 단체식 · 석: 가정</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-sm min-w-[560px]">
+                <thead class="bg-slate-100"><tr><th class="p-3 text-left w-40">시간대 (기본 틀)</th><th class="p-3 text-left">구성</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-bold text-[#004098]">09:00 – 12:00</td><td class="p-3">원어민 수업 · 실전 영어 부스 · 프로젝트 스튜디오</td></tr>
+                    <tr><td class="p-3 font-bold text-[#004098]">13:30 – 17:00</td><td class="p-3">필드 미션 · 미니올림픽 (30분 단위 이벤트 + 워터 브레이크)</td></tr>
+                    <tr><td class="p-3 font-bold text-[#004098]">19:00 – 21:00</td><td class="p-3">이브닝 프로그램 · 영어 일기 · 발표 준비</td></tr>
+                    <tr><td class="p-3 font-bold text-slate-500">21:00 이후</td><td class="p-3">점호 · 취침 · 야간 안전요원 순찰</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Map -->
+<section id="map-section" class="py-16 bg-white overflow-hidden relative">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-8">
+            <span class="text-purple-600 font-bold tracking-wider uppercase text-sm bg-purple-100 px-4 py-1.5 rounded-full border border-purple-200"><i class="fa-solid fa-map-location-dot mr-1"></i> SMART ROUTE</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-5">폐광지역 4개 시·군 → 하이원 동선</h2>
+            <p class="text-slate-500 mt-3 text-sm font-medium">실제 도로를 따라 이동 순서가 천천히 그려집니다.</p>
+            <p id="map-hint" class="text-slate-400 mt-1 text-xs"></p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2 mb-6">
+            <button onclick="filterMap('all')" id="btn-map-all" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 transition text-sm">전체 동선</button>
+            <button onclick="filterMap('day1')" id="btn-map-day1" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 transition text-sm">1일차 입소</button>
+            <button onclick="filterMap('day2')" id="btn-map-day2" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 transition text-sm">2일차 삼탄아트마인</button>
+            <button onclick="filterMap('day3')" id="btn-map-day3" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 transition text-sm">3일차 하늘길</button>
+            <button onclick="filterMap('day4')" id="btn-map-day4" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 transition text-sm">4일차 귀가</button>
+        </div>
+        <div class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-2xl bg-white relative">
+            <div id="map"></div>
+            <div id="map-distance" class="hidden absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur px-3 py-2 rounded-xl shadow pointer-events-none text-right">
+                <p class="text-[10px] font-bold text-slate-400 tracking-wide">대략 이동</p>
+                <p id="map-distance-leg" class="font-bold text-xs text-slate-800 leading-snug mt-0.5"></p>
+                <p id="map-distance-time" class="font-black text-sm text-purple-600 mt-0.5"></p>
+                <p id="map-distance-km" class="text-[10px] font-bold text-slate-500 mt-0.5"></p>
+            </div>
+            <div class="map-zoom-btns">
+                <button type="button" onclick="mapZoom(1)" aria-label="줌인">+</button>
+                <button type="button" onclick="mapZoom(-1)" aria-label="줌아웃">−</button>
+            </div>
+        </div>
+        <p class="text-center text-xs text-slate-500 mt-4">※ 거점 집결지는 시·군·교육지원청 협의 후 지정합니다. 이동 시간은 단체 버스 기준 대략치입니다.</p>
+    </div>
+</section>
+
+<!-- Venue & Safety -->
+<section id="venue" class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">VENUE & SAFETY</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">하이원 시설 활용안 · 안전 체계</h2>
+        <p class="text-slate-600 mb-8">강원랜드가 가진 하드웨어에 교육청 캠프 수준의 안전 SOP를 더합니다.</p>
+        <div class="grid md:grid-cols-5 gap-5 mb-8">
+            <div class="md:col-span-3 rounded-2xl overflow-hidden border border-slate-200 bg-white">
+                <img src="assets/images/high1-top.jpg" alt="하이원 정상과 백두대간 능선" class="w-full h-56 object-cover" loading="lazy">
+                <div class="p-5">
+                    <p class="font-bold text-lg">고원 리조트 — 여름에도 시원한 캠프</p>
+                    <p class="text-sm text-slate-600 mt-1">백두대간 고원에 자리해 한여름에도 도심보다 선선합니다. 실내 교육과 야외 활동을 모두 소화할 수 있습니다.</p>
+                    <div id="climate-widget" class="mt-4 grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-sky-50 rounded-xl p-3 border border-sky-100"><p class="text-xs font-bold text-sky-700">하이원 현재</p><p class="text-2xl font-black text-sky-800"><span id="temp-high1">--</span>°</p></div>
+                        <div class="bg-orange-50 rounded-xl p-3 border border-orange-100"><p class="text-xs font-bold text-orange-700">서울 현재</p><p class="text-2xl font-black text-orange-800"><span id="temp-seoul">--</span>°</p></div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-2">실시간 기온 · Open-Meteo</p>
+                </div>
+            </div>
+            <div class="md:col-span-2 space-y-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <h3 class="font-bold text-[#004098] mb-2"><i class="fa-solid fa-chalkboard-user mr-2"></i>교육 공간</h3>
+                    <p class="text-sm text-slate-700">컨벤션 회의실 — 분반 교실 · 부스 홀 · 발표·수료식 홀로 구분 운영</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <h3 class="font-bold text-[#004098] mb-2"><i class="fa-solid fa-bed mr-2"></i>숙박</h3>
+                    <p class="text-sm text-slate-700">리조트 숙박동 — 남·여 층(동) 분리 배정, 인솔·운영진 인접 객실</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <h3 class="font-bold text-[#004098] mb-2"><i class="fa-solid fa-utensils mr-2"></i>식사</h3>
+                    <p class="text-sm text-slate-700">리조트 단체식 — 알레르기·식이 제한 사전 조사 반영</p>
+                </div>
+                <div class="bg-amber-50 p-5 rounded-2xl border border-amber-200">
+                    <h3 class="font-bold text-amber-800 mb-2"><i class="fa-solid fa-ban mr-2"></i>청소년 동선 분리</h3>
+                    <p class="text-sm text-slate-700">카지노 영업장과 분리된 숙박·교육 동선을 강원랜드와 함께 지정하고, 청소년 출입 제한 구역은 사전 안내·통제합니다.</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-[#004098] text-white rounded-2xl p-6 sm:p-8">
+            <h3 class="font-bold text-xl mb-4"><i class="fa-solid fa-shield-halved mr-2"></i>안전 체계 (교육청 위탁 캠프 SOP 적용)</h3>
+            <div class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-blue-100">
+                <p><strong class="text-white">야간 안전요원</strong> — 숙박동 상주 순찰, 점호·취침 관리</p>
+                <p><strong class="text-white">응급처치 인력</strong> — 캠프 전 기간 상주, 인근 의료기관 후송 절차</p>
+                <p><strong class="text-white">보험</strong> — 참가자 상해보험 · 주최자 배상책임보험</p>
+                <p><strong class="text-white">인력 검증</strong> — 운영 인력 성범죄·아동학대 경력 조회</p>
+                <p><strong class="text-white">이동</strong> — 전세버스 사전 점검 · 안전벨트 · 인솔 동승</p>
+                <p><strong class="text-white">법령 절차</strong> — 숙박형 청소년수련활동 신고 등 관계 절차 검토·이행</p>
+                <p><strong class="text-white">기상 대응</strong> — 우천·폭염 시 실내 Plan B 상시 준비</p>
+                <p><strong class="text-white">비상 연락망</strong> — 보호자·학교·운영진 연락망을 스마트 가이드북으로 공유</p>
+            </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-4">※ 시설 배정·식사 운영은 강원랜드 협의 결과와 현지 사정에 따라 변동될 수 있습니다.</p>
+    </div>
+</section>
+
+<!-- Budget -->
+<section id="budget" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">BUDGET STRUCTURE</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">예산 구조 (안)</h2>
+        <p class="text-slate-600 mb-8">강원랜드는 <strong>프로그램 운영 예산</strong>과 <strong>시설 현물</strong>을 함께 지원하고, 참가 가정은 부담하지 않는 구조를 제안합니다. 세부 산출내역서는 참가 규모와 기수가 정해진 뒤 별도로 제출합니다.</p>
+        <div class="grid md:grid-cols-2 gap-5 mb-10">
+            <div class="rounded-2xl border border-slate-200 p-6">
+                <h3 class="font-bold text-lg mb-4">재원 · 역할 분담</h3>
+                <ul class="space-y-3 text-sm text-slate-700">
+                    <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg bg-[#004098] text-white flex items-center justify-center text-xs font-bold">1</span><div><strong>강원랜드 사회공헌 예산</strong><br>원어민·운영 인력, 교구·부스 제작물, 차량, 보험·안전, 기획 운영</div></li>
+                    <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">2</span><div><strong>강원랜드 시설 현물</strong><br>숙박동 객실 · 컨벤션 회의실 · 단체 식사 (주중·비수기 시설 활용)</div></li>
+                    <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs font-bold">3</span><div><strong>시·군 · 교육지원청</strong><br>학생 추천·선발, 학교 협조 공문, 거점 집결지 제공</div></li>
+                    <li class="flex gap-3"><span class="w-7 h-7 shrink-0 rounded-lg bg-slate-500 text-white flex items-center justify-center text-xs font-bold">4</span><div><strong>참가 가정</strong><br>자부담 없음 · 개인 준비물만 지참</div></li>
+                </ul>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-6">
+                <h3 class="font-bold text-lg mb-1">숙박형 영어캠프 사업비 구성 비중</h3>
+                <p class="text-xs text-slate-500 mb-4">참고: 2026 인천광역시교육청 위탁 영어캠프 실집행 정산 기준</p>
+                <div class="space-y-3 text-sm">
+                    <div><div class="flex justify-between mb-1"><span class="font-bold">숙박 · 회의실 대관</span><span class="font-bold text-emerald-700">약 28%</span></div><div class="ratio-bar"><span style="width:28%;background:#059669"></span></div></div>
+                    <div><div class="flex justify-between mb-1"><span class="font-bold">식비 · 간식</span><span class="font-bold text-emerald-700">약 24%</span></div><div class="ratio-bar"><span style="width:24%;background:#059669"></span></div></div>
+                    <div><div class="flex justify-between mb-1"><span>강사 · 프로그램 기획</span><span>약 18%</span></div><div class="ratio-bar"><span style="width:18%;background:#004098"></span></div></div>
+                    <div><div class="flex justify-between mb-1"><span>운영 수수료</span><span>약 9%</span></div><div class="ratio-bar"><span style="width:9%;background:#004098"></span></div></div>
+                    <div><div class="flex justify-between mb-1"><span>학생 지원 · 문화 체험</span><span>약 7%</span></div><div class="ratio-bar"><span style="width:7%;background:#004098"></span></div></div>
+                    <div><div class="flex justify-between mb-1"><span>부스 제작물 · 교구</span><span>약 5%</span></div><div class="ratio-bar"><span style="width:5%;background:#004098"></span></div></div>
+                    <div><div class="flex justify-between mb-1"><span>예비비 · 안전 · 보험 · 교통</span><span>약 9%</span></div><div class="ratio-bar"><span style="width:9%;background:#64748b"></span></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8">
+            <h3 class="font-bold text-xl mb-3">강원랜드 시설 현물 지원의 효과</h3>
+            <div class="grid sm:grid-cols-2 gap-6 items-center">
+                <div>
+                    <p class="text-slate-400 text-sm mb-1">숙박·대관 + 식비</p>
+                    <p class="text-4xl font-black text-[#7dd3fc]">사업비의 절반</p>
+                    <p class="text-sm text-slate-300 mt-2">일반 숙박형 캠프에서 가장 큰 비중을 차지하는 항목입니다.</p>
+                </div>
+                <div class="border-t sm:border-t-0 sm:border-l border-slate-600 pt-4 sm:pt-0 sm:pl-6">
+                    <p class="text-slate-200 leading-relaxed">이 부분을 강원랜드 보유 시설로 대체하면, <strong class="text-white">같은 예산으로 더 많은 기수와 학생</strong>을 운영하거나 원어민 비율·교구 품질을 높일 수 있습니다. 예산은 <strong class="text-[#7dd3fc]">아이들의 교육 경험</strong>에 집중됩니다.</p>
+                </div>
+            </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-4">※ 정산은 교육청 위탁용역과 동일하게 항목별 실비 정산 · 증빙 별첨 · 예비비 별도 관리 원칙으로 진행합니다.</p>
+    </div>
+</section>
+
+<!-- Impact -->
+<section id="impact" class="py-16 bg-emerald-50/60 border-y border-emerald-100">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-emerald-700 font-black text-xs tracking-widest">IMPACT MEASUREMENT</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">성과 관리 — ESG 보고서에 쓸 수 있는 결과</h2>
+        <p class="text-slate-600 mb-8">캠프가 끝나면 「좋았다」로 끝나지 않도록, 측정 가능한 지표와 결과물을 남깁니다.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-emerald-100">
+                <i class="fa-solid fa-chart-line text-2xl text-emerald-600"></i>
+                <p class="font-bold mt-3">영어 자신감 변화</p>
+                <p class="text-sm text-slate-600 mt-1">1일차·4일차 동일 문항 자기평가 설문 비교</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emerald-100">
+                <i class="fa-solid fa-microphone text-2xl text-emerald-600"></i>
+                <p class="font-bold mt-3">말하기 루브릭</p>
+                <p class="text-sm text-slate-600 mt-1">원어민 레벨 체크 → 최종 발표 평가 (순위 없이 성장 기록)</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emerald-100">
+                <i class="fa-solid fa-face-smile text-2xl text-emerald-600"></i>
+                <p class="font-bold mt-3">만족도</p>
+                <p class="text-sm text-slate-600 mt-1">학생 · 학부모 · 학교 만족도 조사</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emerald-100">
+                <i class="fa-solid fa-photo-film text-2xl text-emerald-600"></i>
+                <p class="font-bold mt-3">결과물 아카이브</p>
+                <p class="text-sm text-slate-600 mt-1">영어 팜플렛 · 인터뷰·발표 영상 · 활동 사진 (초상권 동의 범위)</p>
+            </div>
+        </div>
+        <div class="mt-8 bg-white rounded-2xl p-6 border border-emerald-200">
+            <h3 class="font-bold text-lg mb-3">캠프 종료 후 제출물</h3>
+            <div class="grid sm:grid-cols-3 gap-4 text-sm text-slate-700">
+                <p><strong class="text-emerald-700">① 결과 보고서</strong><br>운영 내용 · 성과 지표 · 개선점</p>
+                <p><strong class="text-emerald-700">② 정산 보고서</strong><br>항목별 실비 정산 · 증빙 별첨</p>
+                <p><strong class="text-emerald-700">③ 홍보 콘텐츠</strong><br>「아이들이 소개하는 우리 고장」 영상·팜플렛 모음</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Roadmap -->
+<section id="roadmap" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">ROADMAP</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-8">추진 로드맵</h2>
+        <div class="space-y-5">
+            <div class="phase-card bg-slate-50 px-6 py-5 rounded-r-2xl">
+                <div class="flex flex-wrap items-center gap-2 mb-2"><span class="bg-[#004098] text-white text-xs font-bold px-3 py-1 rounded-full">STEP 1 · 2026.12 ~ 2027.03</span><span class="text-sm font-bold text-slate-500">협의 · 예산 반영</span></div>
+                <p class="text-sm text-slate-700">강원랜드 ESG정책팀 협의 → 시설 현물 범위 확정 → 4개 시·군·교육지원청 협조 요청 → 사업 협약</p>
+            </div>
+            <div class="phase-card bg-blue-50 px-6 py-5 rounded-r-2xl">
+                <div class="flex flex-wrap items-center gap-2 mb-2"><span class="bg-[#004098] text-white text-xs font-bold px-3 py-1 rounded-full">STEP 2 · 2027.04 ~ 06</span><span class="text-sm font-bold text-[#004098]">모집 · 준비</span></div>
+                <p class="text-sm text-slate-700">학교 추천·선발(취약계층 우선 쿼터) → 학부모 설명회 → 운영 매뉴얼·안전 계획 → 원어민 선발 · 사전 답사</p>
+            </div>
+            <div class="phase-card bg-emerald-50 px-6 py-5 rounded-r-2xl" style="border-left-color:#059669">
+                <div class="flex flex-wrap items-center gap-2 mb-2"><span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">STEP 3 · 2027.07 ~ 08</span><span class="text-sm font-bold text-emerald-700">파일럿 운영</span></div>
+                <p class="text-sm text-slate-700">1기 중등 · 2기 초등 3박 4일 운영 → 스마트 가이드북으로 학부모 실시간 안내</p>
+            </div>
+            <div class="phase-card bg-amber-50 px-6 py-5 rounded-r-2xl" style="border-left-color:#d97706">
+                <div class="flex flex-wrap items-center gap-2 mb-2"><span class="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">STEP 4 · 2027 하반기 ~ 2028</span><span class="text-sm font-bold text-amber-800">정례화 · 확대</span></div>
+                <p class="text-sm text-slate-700">결과 보고·성과 공유회 → 여름·겨울방학 연 2회 정례화 → 수료생 Alumni 멘토 참여 → <strong>강원랜드 대표 교육 사회공헌 브랜드</strong>로 정착</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Organization -->
+<section id="organization" class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">ORGANIZATION</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-8">추진 체계</h2>
+        <div class="space-y-4">
+            <div class="bg-white rounded-2xl p-6 border border-emerald-300 flex gap-4">
+                <div class="w-14 h-14 shrink-0 bg-emerald-700 text-white rounded-xl flex items-center justify-center font-black">KL</div>
+                <div>
+                    <h3 class="font-bold text-lg">강원랜드 ESG정책팀 — 후원 · 시설 지원</h3>
+                    <p class="text-sm text-slate-600">사회공헌 예산 지원 · 숙박·회의실·식사 시설 협조 · 입소식·발표회 참석 · 성과 공유</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border-2 border-[#004098] flex gap-4">
+                <div class="w-14 h-14 shrink-0 bg-[#004098] text-white rounded-xl flex items-center justify-center font-black">TM</div>
+                <div>
+                    <h3 class="font-bold text-lg">㈜투어메이커 — 주관 · 총괄</h3>
+                    <p class="text-sm text-slate-600">사업 기획 · 기관 협의 · 현장 운영 총괄 · 차량·숙식·안전 · 정산 · 스마트 가이드북 · 2026 인천광역시교육청 위탁 영어캠프 수행기관</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 flex gap-4">
+                <div class="w-14 h-14 shrink-0 bg-sky-600 text-white rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-school"></i></div>
+                <div>
+                    <h3 class="font-bold text-lg">큐비글로벌 (QB Global) — 영어캠프 프로그램 협업</h3>
+                    <p class="text-sm text-slate-600">영흥중·송도 캠프 프로그램 운영 · 부스 SOP · 원어민 강사 선발·관리 · 운영 코치</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 flex gap-4">
+                <div class="w-14 h-14 shrink-0 bg-[#e85d26] text-white rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-globe"></i></div>
+                <div>
+                    <h3 class="font-bold text-lg">Andrew Regan (앤디) — 총괄 디렉터</h3>
+                    <p class="text-sm text-slate-600">캐나다 퀘벡 출신 · 한국 거주 20년+ · 태백 거주 — 커리큘럼 감수 · 미니올림픽 · 발표 피드백 · 수료식</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 flex gap-4">
+                <div class="w-14 h-14 shrink-0 bg-slate-600 text-white rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-landmark"></i></div>
+                <div>
+                    <h3 class="font-bold text-lg">태백 · 정선 · 영월 · 삼척 — 시·군 및 교육지원청</h3>
+                    <p class="text-sm text-slate-600">참가 학생 추천·선발 · 학교 협조 · 거점 집결지 · 인솔 교사 협조</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 overflow-x-auto">
+            <table class="w-full text-sm border border-slate-200 bg-white min-w-[600px]">
+                <thead class="bg-slate-100"><tr><th class="p-3 text-left">역할</th><th class="p-3 text-left">강원랜드</th><th class="p-3 text-left">투어메이커</th><th class="p-3 text-left">큐비글로벌</th><th class="p-3 text-left">앤디</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-medium">예산 · 시설</td><td class="p-3">● 지원</td><td class="p-3">○ 집행·정산</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                    <tr><td class="p-3 font-medium">기관 협의 · 모집</td><td class="p-3">○ 협력</td><td class="p-3">● 주도</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                    <tr><td class="p-3 font-medium">커리큘럼 · 수업</td><td class="p-3">—</td><td class="p-3">○ 지원</td><td class="p-3">● 부스·SOP</td><td class="p-3">● 감수·QC</td></tr>
+                    <tr><td class="p-3 font-medium">원어민 선발 · 관리</td><td class="p-3">—</td><td class="p-3">○ 협력</td><td class="p-3">● 주도</td><td class="p-3">○ 면접</td></tr>
+                    <tr><td class="p-3 font-medium">차량 · 숙식 · 안전</td><td class="p-3">○ 시설</td><td class="p-3">● 주도</td><td class="p-3">○ 협력</td><td class="p-3">—</td></tr>
+                    <tr><td class="p-3 font-medium">성과 측정 · 보고</td><td class="p-3">○ 공유</td><td class="p-3">● 주도</td><td class="p-3">○ 자료</td><td class="p-3">○ 평가</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Smart guidebook + ESG dashboard -->
+<section id="esg" class="py-16 bg-gradient-to-br from-[#f0f4ff] to-white">
+    <div class="max-w-5xl mx-auto px-4">
+        <span class="text-[#004098] font-black text-xs tracking-widest">ESG DIGITAL TRANSFORMATION</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4">ESG 디지털 전환 — 스마트 가이드북</h2>
+        <p class="text-slate-600 mb-8">캠프 운영 시 학생·학부모·학교·강원랜드에 <strong>캠프 전용 스마트 가이드북</strong>을 제공합니다. 종이 안내문 대신 링크 하나로 일정·동선·준비물·비상 연락망을 공유합니다. 지금 보고 계신 이 제안서가 그 플랫폼입니다.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            <div id="tm-view-count" class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-center"><p class="text-xs text-amber-800 font-bold">📊 실시간 가이드북 열람</p><p class="text-xl font-black text-amber-900"><span class="tm-view-count-val">--</span><span class="text-sm font-medium"> 회</span></p></div>
+            <div class="bg-green-50 p-4 rounded-2xl border border-green-100 text-center"><p class="text-xs text-slate-500 font-bold">📄 안내문</p><p class="text-lg font-black text-green-800">종이 → 링크</p></div>
+            <div class="bg-green-50 p-4 rounded-2xl border border-green-100 text-center"><p class="text-xs text-slate-500 font-bold">🥤 일회용 컵</p><p class="text-lg font-black text-green-800">텀블러 캠프</p></div>
+            <div class="bg-green-50 p-4 rounded-2xl border border-green-100 text-center"><p class="text-xs text-slate-500 font-bold">🎓 결과물</p><p class="text-lg font-black text-green-800">디지털 아카이브</p></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+            <div class="bg-white p-6 rounded-2xl border border-blue-100 shadow-sm">
+                <h3 class="font-bold text-lg text-[#004098] mb-3"><i class="fa-solid fa-mobile-screen mr-2"></i>학생 · 학부모</h3>
+                <ul class="text-sm text-slate-700 space-y-1.5">
+                    <li>· 캠프 기간 「오늘의 일정」「당일 동선」 버튼</li>
+                    <li>· 거점 집결지 · 귀가 동선 지도</li>
+                    <li>· 준비물 체크리스트 · 현지 날씨</li>
+                    <li>· 비상 연락망 · 담당자 전화</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-blue-100 shadow-sm">
+                <h3 class="font-bold text-lg text-[#004098] mb-3"><i class="fa-solid fa-building mr-2"></i>강원랜드 · 학교</h3>
+                <ul class="text-sm text-slate-700 space-y-1.5">
+                    <li>· 실시간 열람 통계 (GA 기반)</li>
+                    <li>· A4 일정표 인쇄 · QR 배포</li>
+                    <li>· 캠프 결과물 아카이브 페이지 연계</li>
+                    <li>· 강원랜드 사회공헌 브랜드 노출</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- English Summary -->
+<section id="english-summary" class="py-16 bg-gradient-to-br from-slate-800 to-[#1a3d32] text-white border-y-4 border-[#e85d26]">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+            <span class="bg-[#004098] text-white text-sm font-bold px-4 py-1 rounded-full">ENGLISH SUMMARY</span>
+            <span class="text-slate-300">Proposal to Kangwon Land ESG Policy Team</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black mb-6 leading-tight">From Coal Road to Global Road</h2>
+        <div class="space-y-4 text-slate-100 text-base sm:text-lg leading-relaxed">
+            <p><strong class="text-white">What:</strong> A 3-night, 4-day immersive English camp at <strong>High1 Resort</strong> for students from the four former coal-mining communities — <strong>Taebaek, Jeongseon, Yeongwol and Samcheok</strong>. Local students only, at no cost to families.</p>
+            <p><strong class="text-white">Why:</strong> Kangwon Land exists to revitalize these communities. Giving their children a chance to speak English with native teachers, close to home, is a direct and measurable social contribution. Taebaek's education office told us clearly: programs should serve <em>local</em> students.</p>
+            <p><strong class="text-white">How:</strong> Real-life English booths (airport, restaurant, pharmacy, hotel), a Hometown Project at Samtan Art Mine and the Coal Road, team Mini-Olympics, and a final <em>Global Ambassador</em> presentation. Built on the 2026 Incheon Office of Education camps run by Tourmaker and QB Global, directed by <strong>Andrew Regan</strong>.</p>
+            <p><strong class="text-white">Funding model:</strong> Kangwon Land CSR budget for the program, plus in-kind lodging, meeting rooms and meals. Itemized cost estimates are provided separately.</p>
+        </div>
+        <p class="mt-8 text-slate-400">Contact: Tourmaker CEO Lee Jaemyeong · 010-9443-7881 · <a href="https://tourmaker.kr" target="_blank" rel="noopener" class="text-[#7dd3fc] underline">tourmaker.kr</a></p>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 bg-[#004098] text-white">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4">강원랜드에 드리는 제언</h2>
+        <p class="text-blue-100 leading-relaxed mb-6">
+            폐광지역의 아이들에게 <strong class="text-white">세계와 대화하는 첫 경험</strong>을 선물해 주십시오.
+            강원랜드의 시설과 예산이 <strong class="text-white">지역의 다음 세대</strong>에게 가장 직접적으로 닿는 방법입니다.
+        </p>
+        <p class="text-sm text-blue-200">2026.12 협의 → 2027 상반기 모집 → 2027 여름 파일럿 → 연 2회 정례화</p>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-center mb-10">추진팀 연락처</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="text-center p-5 border border-slate-200 rounded-2xl">
+                <p class="text-xs text-[#004098] font-bold mb-1">대표 / 기획 총괄</p>
+                <p class="font-bold">이재명</p>
+                <a href="tel:010-9443-7881" class="text-sm text-slate-600">010-9443-7881</a>
+            </div>
+            <div class="text-center p-5 border border-slate-200 rounded-2xl">
+                <p class="text-xs text-[#004098] font-bold mb-1">실장 / 운영 지원</p>
+                <p class="font-bold">허나연</p>
+                <a href="tel:010-5066-0433" class="text-sm text-slate-600">010-5066-0433</a>
+            </div>
+            <div class="text-center p-5 border border-slate-200 rounded-2xl">
+                <p class="text-xs text-[#004098] font-bold mb-1">이사 / 대외 협력</p>
+                <p class="font-bold">조혁</p>
+                <a href="tel:010-4249-4026" class="text-sm text-slate-600">010-4249-4026</a>
+            </div>
+            <div class="text-center p-5 border-2 border-[#e85d26] rounded-2xl bg-orange-50">
+                <p class="text-xs text-[#e85d26] font-bold mb-1">총괄 디렉터</p>
+                <p class="font-bold">Andrew Regan</p>
+                <a href="tel:010-4401-5007" class="text-sm text-slate-600">010-4401-5007</a>
+            </div>
+        </div>
+        <p class="text-center text-sm text-slate-500 mt-6">㈜투어메이커 사무실 <a href="tel:033-562-2551" class="font-bold text-slate-700">033-562-2551</a> · <a href="https://tourmaker.kr" target="_blank" rel="noopener" class="text-[#004098] underline">tourmaker.kr</a></p>
+    </div>
+</section>
+
+<footer class="bg-[#f8f9fa] py-12 border-t border-slate-200 text-center no-print">
+    <div class="max-w-3xl mx-auto px-4 w-full">
+        <div class="w-full bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-md mb-8 text-left md:text-center">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 bg-blue-50 text-[#004098] text-xs font-extrabold px-3 py-1 rounded-full border border-blue-200">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> TOURMAKER SMART GUIDEBOOK
+                </span>
+            </div>
+            <h3 class="text-lg md:text-xl font-extrabold text-slate-800 mb-1.5">우리 모임·학교·기관도 스마트 가이드북으로 여행 준비하기</h3>
+            <p class="text-xs md:text-sm text-slate-500 leading-relaxed mb-5">맞춤 일정표, 실시간 도로 동선 지도, 체크리스트, 단계별 정산 증빙까지 디지털로 지원합니다.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" onclick="openTmInquiryModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#004098] hover:bg-[#002d6b] text-white font-bold px-6 py-3.5 rounded-2xl shadow-md transition active:scale-95 text-sm">
+                    <i class="fa-solid fa-comments"></i> 투어메이커 맞춤 견적 · 상담 문의
+                </button>
+                <a href="https://tourmaker.kr/?utm_source=smart_guidebook&amp;utm_medium=footer_btn&amp;utm_campaign=270000_KL_Englishcamp" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold px-5 py-3.5 rounded-2xl border border-slate-200 transition text-sm">
+                    <img src="assets/images/tourmaker-logo.png" alt="Tourmaker" class="h-5"> 공식 홈페이지 <i class="fa-solid fa-chevron-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+        <div class="w-full mb-5 px-4 py-3 rounded-xl bg-slate-200/70 border border-slate-300 text-[11px] text-slate-600 leading-relaxed text-left">
+            <p class="font-bold text-slate-800 mb-0.5">
+                <i class="fa-solid fa-shield-halved text-[#004098] mr-1"></i> 지적재산권 보호 및 외부 유출 금지 안내
+            </p>
+            본 스마트 가이드북은 <strong>(주)투어메이커의 고유 지적재산</strong>입니다.
+            <strong class="tm-client-name">강원랜드 ESG정책팀</strong> 전용 제안서·스마트 가이드북이며(큐비글로벌 협업 제작), 외부 유출 시 <strong>접속 IP 및 열람 횟수(현재 <span class="tm-view-count-val font-extrabold text-red-600">...</span>회)가 자동 기록</strong>됩니다.
+        </div>
+        <div class="w-full pt-4 border-t border-slate-300/50">
+            <p class="text-[11px] font-black text-[#004098] mb-2 tracking-wider">[System Powered by TOURMAKER]</p>
+            <p class="text-xs text-slate-500 font-medium leading-relaxed">본 페이지는 <strong>강원랜드 폐광지역 청소년 글로벌 영어캠프</strong> 디지털 제안서이며 <a href="https://tourmaker.kr" class="underline font-bold text-slate-600" target="_blank" rel="noopener">투어메이커</a>의 트래블 테크 플랫폼으로 제작되었습니다.</p>
+            <p class="text-[11px] text-slate-700 font-medium mt-3 leading-relaxed">© 2026 이재명 · 투어메이커 스마트 가이드북 플랫폼<br><span class="font-bold text-[#004098]">한국저작권위원회 저작권 등록번호 C-2026-059022</span> (등록일 2026.11.12)</p>
+        </div>
+    </div>
+</footer>
+
+<div id="tm-inquiry-modal" class="fixed inset-0 z-[120] hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm px-0 sm:px-4 no-print" onclick="closeTmInquiryModal()">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-100 animate-fade-in-up" onclick="event.stopPropagation()">
+        <div class="bg-gradient-to-r from-[#004098] to-[#002d6b] p-5 text-white flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-extrabold tracking-widest uppercase text-sky-200 block">TOURMAKER CONSULTING DESK</span>
+                <h3 class="font-bold text-lg mt-0.5">투어메이커 맞춤 견적 · 상담 문의</h3>
+            </div>
+            <button type="button" onclick="closeTmInquiryModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white" aria-label="닫기">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="p-5 space-y-3 bg-slate-50">
+            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" onclick="trackTmInquiry('kakao')" class="flex items-center justify-between p-4 rounded-2xl bg-[#FEE500] hover:brightness-95 text-slate-900 shadow-sm transition active:scale-[0.99]">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-slate-900/10 flex items-center justify-center text-xl font-black">💬</div>
+                    <div class="text-left">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="font-extrabold text-sm">카카오톡 비즈니스 1:1 상담</span>
+                            <span class="text-[10px] font-extrabold bg-slate-900 text-[#FEE500] px-2 py-0.5 rounded-full">조혁 이사 전담 응대</span>
+                        </div>
+                        <p class="text-xs text-slate-800/80 mt-0.5">가장 빠른 상담 · 조혁 이사가 직접 응대합니다</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-700 text-xs"></i>
+            </a>
+            <a id="tm-sms-inquiry-link" href="sms:010-4249-4026" onclick="trackTmInquiry('sms')" class="flex items-center justify-between p-4 rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 text-slate-800 shadow-sm transition active:scale-[0.99]">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg"><i class="fa-solid fa-comment-sms"></i></div>
+                    <div class="text-left">
+                        <span class="font-extrabold text-sm block">📝 10초 문자(SMS) 간편 견적 문의</span>
+                        <p class="text-xs text-slate-500 mt-0.5">조혁 이사(010-4249-4026)에게 문의 양식이 자동 입력됩니다</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+            </a>
+            <p class="text-[11px] font-bold text-slate-500 pt-1">📞 직통 전화 상담</p>
+            <div class="grid grid-cols-3 gap-2">
+                <a href="tel:010-4249-4026" onclick="trackTmInquiry('call_jo')" class="p-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left shadow-sm transition">
+                    <p class="text-[10px] font-bold text-emerald-700">현장/카톡/견적</p>
+                    <p class="font-extrabold text-sm text-slate-800 mt-0.5">조혁 이사</p>
+                    <p class="text-[11px] font-bold text-slate-600 mt-1">010-4249-4026</p>
+                </a>
+                <a href="tel:010-9443-7881" onclick="trackTmInquiry('call_lee')" class="p-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left shadow-sm transition">
+                    <p class="text-[10px] font-bold text-[#004098]">총괄/기획</p>
+                    <p class="font-extrabold text-sm text-slate-800 mt-0.5">이재명 대표</p>
+                    <p class="text-[11px] font-bold text-slate-600 mt-1">010-9443-7881</p>
+                </a>
+                <a href="tel:033-562-2551" onclick="trackTmInquiry('call_office')" class="p-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-left shadow-sm transition">
+                    <p class="text-[10px] font-bold text-slate-500">대표번호</p>
+                    <p class="font-extrabold text-sm text-slate-800 mt-0.5">사무실</p>
+                    <p class="text-[11px] font-bold text-slate-600 mt-1">033-562-2551</p>
+                </a>
+            </div>
+            <a href="https://tourmaker.kr/?utm_source=smart_guidebook&amp;utm_medium=inquiry_modal&amp;utm_campaign=270000_KL_Englishcamp" target="_blank" rel="noopener" onclick="trackTmInquiry('website')" class="flex items-center justify-between p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-sm"><i class="fa-solid fa-globe text-sky-300"></i></div>
+                    <div class="text-left">
+                        <span class="font-bold text-sm block">🌐 공식 홈페이지 &amp; 포트폴리오</span>
+                        <p class="text-[11px] text-slate-300 mt-0.5">tourmaker.kr</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 인쇄용 (A4 2페이지) -->
+<div id="print-area">
+    <div class="print-page print-page-break">
+        <div class="std-header">
+            <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커"></div>
+            <div class="std-doc-info">수신: 강원랜드 ESG정책팀 · 1/2</div>
+        </div>
+        <div class="std-title">
+            <h1>폐광지역 청소년 글로벌 영어캠프 3박 4일 일정표 (안)</h1>
+            <p>From Coal Road to Global Road — 강원랜드 사회공헌 제안 · ㈜투어메이커</p>
+        </div>
+        <div class="std-overview">
+            <div><span class="label">운영(안)</span> 1기 중등 2027.07.26(월)~07.29(목) · 2기 초등 2027.08.02(월)~08.05(목)</div>
+            <div><span class="label">장소</span> 하이원 리조트 (강원랜드)</div>
+            <div><span class="label">대상</span> 태백·정선·영월·삼척 학생</div>
+        </div>
+        <table class="std-table">
+            <thead><tr><th class="col-date">일자</th><th class="col-desc">상세 일정</th><th class="col-meal">식사</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td class="col-date">1일차<br>월</td>
+                    <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">오전</span> 시·군 거점 집결 → 전용버스로 하이원 이동 · 입소식 · 오리엔테이션</div>
+                        <ul class="desc-list">
+                            <li>말하기 레벨 체크 · 반 편성 · <span class="highlight">English Passport</span> 배부</li>
+                            <li>원어민 수업 「Who am I? Where am I from?」</li>
+                            <li><span class="highlight">Mini-Olympics 개막</span> — 팀명·깃발 디자인 · Icebreaker Relay</li>
+                            <li>저녁: Kahoot! 퀴즈 나이트 · 영어 일기 · 야간 안전교육</li>
+                        </ul>
+                        <hr class="hotel-divider"><div class="hotel-info"><strong>숙박 : 하이원 리조트 (강원랜드 협의 지정)</strong></div>
+                    </td>
+                    <td class="col-meal"><div class="meal-simple"><strong>조:</strong>가정<br><strong>중:</strong>단체식<br><strong>석:</strong>단체식</div></td>
+                </tr>
+                <tr>
+                    <td class="col-date">2일차<br>화</td>
+                    <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">오전</span> <span class="highlight">실전 영어 부스 순환</span></div>
+                        <ul class="desc-list">
+                            <li>공항 입국심사 · 레스토랑 · 약국 · 호텔 체크인 · Writing Wall · 폐광지역 O/X · Camera Studio</li>
+                            <li>오후: <span class="highlight">삼탄아트마인</span> Field Mission — 조별 영어 현장 조사</li>
+                            <li>Project Planning (발표 주제·역할 확정) · 저녁 English Movie Night</li>
+                        </ul>
+                        <hr class="hotel-divider"><div class="hotel-info"><strong>숙박 : 상동</strong></div>
+                    </td>
+                    <td class="col-meal"><div class="meal-simple"><strong>조:</strong>조식<br><strong>중:</strong>단체식<br><strong>석:</strong>단체식</div></td>
+                </tr>
+                <tr>
+                    <td class="col-date">3일차<br>수</td>
+                    <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">오전</span> <span class="highlight">Hometown Project Studio</span></div>
+                        <ul class="desc-list">
+                            <li>Foreigner Interview · Quiz Builder · Pamphlet Creation 부스 순환</li>
+                            <li>오후: <span class="highlight">하늘길(운탄고도)</span> English Nature Walk (우천 시 실내 대체)</li>
+                            <li>Mini-Olympics 결승 라운드 · 저녁 Farewell Night · 발표 리허설</li>
+                        </ul>
+                        <hr class="hotel-divider"><div class="hotel-info"><strong>숙박 : 상동</strong></div>
+                    </td>
+                    <td class="col-meal"><div class="meal-simple"><strong>조:</strong>조식<br><strong>중:</strong>단체식<br><strong>석:</strong>단체식</div></td>
+                </tr>
+                <tr>
+                    <td class="col-date">4일차<br>목</td>
+                    <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">오전</span> 퇴실 준비 · 발표 리허설</div>
+                        <ul class="desc-list">
+                            <li><span class="highlight">「Global Ambassador」 최종 영어 발표</span> — 우리 고장 영어 소개 · 원어민 피드백</li>
+                            <li>수료식 — 개별 수료증 · 미니올림픽 최종 점수 공개 · 단체 사진</li>
+                            <li>중식 후 전용버스로 시·군 거점 귀가 · 보호자 인계</li>
+                        </ul>
+                    </td>
+                    <td class="col-meal"><div class="meal-simple"><strong>조:</strong>조식<br><strong>중:</strong>단체식<br><strong>석:</strong>가정</div></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="remarks">※ 제안 단계의 안이며, 학사일정·시설 배정·기상 여건에 따라 조정될 수 있습니다.</div>
+        <div class="footer-box">
+            <span class="brand-link">[System Powered by TOURMAKER]</span>
+            <div class="manager-info">담당자 : 이재명 010-9443-7881, 조혁 010-4249-4026</div>
+        </div>
+    </div>
+
+    <div class="print-page">
+        <div class="std-header">
+            <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커"></div>
+            <div class="std-doc-info">수신: 강원랜드 ESG정책팀 · 2/2</div>
+        </div>
+        <div class="std-title"><h1>제안 핵심 요약 · 캠프 준비물</h1></div>
+        <p class="print-section-title">제안 핵심</p>
+        <div class="print-box-grid">
+            <div class="print-box"><strong>지역 학생 전용</strong><br>폐광지역 4개 시·군 학생 대상 · 취약계층 우선 선발 쿼터 · 참가 가정 자부담 없음(안)</div>
+            <div class="print-box"><strong>검증된 운영 모델</strong><br>2026 인천광역시교육청 위탁 영어캠프(영흥중 방문형 · 송도 숙박형) 운영 구조 적용</div>
+            <div class="print-box"><strong>강원랜드 시설 활용</strong><br>숙박·회의실·식사 현물 지원 시 사업비가 원어민·교구 등 교육 품질에 집중</div>
+            <div class="print-box"><strong>측정 가능한 ESG 성과</strong><br>사전·사후 자신감 설문 · 말하기 루브릭 · 만족도 · 결과물 아카이브 · 정산 보고</div>
+        </div>
+        <p class="print-section-title">안전 체계</p>
+        <div class="print-box" style="margin-bottom:6px">야간 안전요원 상주 · 응급처치 인력 · 상해·배상책임보험 · 운영 인력 경력 조회 · 남녀 층 분리 · 카지노 영업장과 분리된 청소년 동선 · 우천·폭염 실내 Plan B</div>
+        <p class="print-section-title">캠프 준비물</p>
+        <div class="print-check-grid">
+            <div class="print-check-item"><span class="print-check-box"></span><span>참가 동의서 · 건강 조사서 (사전 제출)</span></div>
+            <div class="print-check-item"><span class="print-check-box"></span><span>학생증 또는 신분 확인 자료</span></div>
+            <div class="print-check-item"><span class="print-check-box"></span><span>여름 옷 · 얇은 겉옷 (고원 아침·저녁 선선)</span></div>
+            <div class="print-check-item"><span class="print-check-box"></span><span>편한 운동화 · 모자 (하늘길·미니올림픽)</span></div>
+            <div class="print-check-item"><span class="print-check-box"></span><span>개인 상비약 · 세면도구</span></div>
+            <div class="print-check-item"><span class="print-check-box"></span><span>개인 텀블러 (일회용 컵 미제공)</span></div>
+            <div class="print-check-item"><span class="print-check-box"></span><span>휴대폰 · 충전기 (인터뷰 촬영용)</span></div>
+            <div class="print-check-item"><span class="print-check-box"></span><span>필기구 · 우산</span></div>
+        </div>
+        <div class="print-qr-panel">
+            <img src="assets/images/guidebook-qr.png" alt="스마트 가이드북 QR코드">
+            <div>
+                <h3>스마트 가이드북</h3>
+                <p>스마트폰으로 스캔하면 스마트 가이드북을 열 수 있습니다.</p>
+                <p class="print-qr-url">https://indadady.github.io/270000_KL_Englishcamp/</p>
+            </div>
+        </div>
+        <div class="footer-box">
+            <span class="brand-link">[System Powered by TOURMAKER] · © 2026 ㈜투어메이커 · tourmaker.kr</span>
+            <div class="manager-info">담당자 : 이재명 010-9443-7881, 조혁 010-4249-4026</div>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full shadow-2xl z-[9999] transition-all duration-300 translate-y-20 opacity-0 no-print pointer-events-none text-sm font-bold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-green-400"></i> <span id="toast-msg"></span>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const TEST_DATE = "";
+const COHORTS = [
+    { name: '1기', start: '2027-07-26', end: '2027-07-29' },
+    { name: '2기', start: '2027-08-02', end: '2027-08-05' }
+];
+const EVENT_START = COHORTS[0].start;
+const EVENT_END = COHORTS[COHORTS.length - 1].end;
+const EVENT_DAYS = {
+    '2027-07-26': 'day1', '2027-07-27': 'day2', '2027-07-28': 'day3', '2027-07-29': 'day4',
+    '2027-08-02': 'day1', '2027-08-03': 'day2', '2027-08-04': 'day3', '2027-08-05': 'day4'
+};
+
+function isInAppBrowser() {
+    const ua = (navigator.userAgent || '').toLowerCase();
+    return /kakaotalk|naver|line\/|fbav|fban|instagram|daumapps|everytimeapp|band\//.test(ua);
+}
+function handlePrint() {
+    if (isInAppBrowser()) {
+        alert('이 앱에서는 인쇄가 어려워요.\n다른 브라우저나 PC에서 열어 주세요.');
+        return;
+    }
+    window.print();
+}
+const PRINT_FILENAME = '270726_정선_일정표';
+const PAGE_TITLE = document.title;
+window.addEventListener('beforeprint', () => { document.title = PRINT_FILENAME; });
+window.addEventListener('afterprint', () => { document.title = PAGE_TITLE; });
+
+function getGuidebookToday() {
+    const q = new URLSearchParams(location.search).get('test_date');
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    if (TEST_DATE) return TEST_DATE;
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+}
+function ymdDiffDays(a, b) {
+    const [ay, am, ad] = a.split('-').map(Number);
+    const [by, bm, bd] = b.split('-').map(Number);
+    return Math.round((Date.UTC(ay, am - 1, ad) - Date.UTC(by, bm - 1, bd)) / 86400000);
+}
+function getTodayDayKey() { return EVENT_DAYS[getGuidebookToday()] || null; }
+function activateDayTab(dayKey) {
+    const btn = document.querySelector(`.tab-btn[onclick*="'${dayKey}'"]`);
+    if (btn) openTab({ currentTarget: btn }, dayKey);
+}
+function goToTodaySchedule() {
+    const dayKey = getTodayDayKey();
+    if (dayKey) activateDayTab(dayKey);
+    document.getElementById('schedule')?.scrollIntoView({ behavior: 'smooth' });
+}
+function goToTodayRoute() {
+    const dayKey = getTodayDayKey();
+    if (dayKey) filterMap(dayKey);
+    document.getElementById('map-section')?.scrollIntoView({ behavior: 'smooth' });
+}
+function initEventDayUI() {
+    const bar = document.getElementById('event-day-bar');
+    const dayKey = getTodayDayKey();
+    if (bar) bar.classList.toggle('hidden', !dayKey);
+    document.body.classList.toggle('event-day', !!dayKey);
+    activateDayTab(dayKey || 'day1');
+}
+function openTab(evt, tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-[#004098]', 'text-white', 'border-[#004098]');
+        btn.classList.add('bg-white', 'text-slate-500', 'border-slate-200');
+    });
+    document.getElementById(tabId)?.classList.remove('hidden');
+    const target = evt && evt.currentTarget ? evt.currentTarget : document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+    if (target) {
+        target.classList.add('bg-[#004098]', 'text-white', 'border-[#004098]');
+        target.classList.remove('bg-white', 'text-slate-500', 'border-slate-200');
+    }
+}
+function setDDayLogic() {
+    const today = getGuidebookToday();
+    const badge = document.getElementById('d-day-badge');
+    const msg = document.getElementById('hero-dynamic-msg');
+    if (!badge) return;
+    let text = '';
+    const running = COHORTS.find(c => today >= c.start && today <= c.end);
+    const next = COHORTS.find(c => today < c.start);
+    if (running) {
+        const day = ymdDiffDays(today, running.start) + 1;
+        text = `📍 ${running.name} ${day}일차 진행중`;
+        if (msg) { msg.textContent = `현재 ${running.name} 캠프 ${day}일차가 진행 중입니다.`; msg.classList.remove('hidden'); }
+    } else if (next) {
+        text = `${next.name} D-${ymdDiffDays(next.start, today)}`;
+    } else {
+        text = '🏁 캠프 종료';
+    }
+    badge.textContent = text;
+    badge.classList.remove('hidden');
+}
+async function fetchClimate() {
+    try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.2133,37.5665&longitude=128.8217,126.9780&current=temperature_2m&timezone=Asia%2FSeoul');
+        const data = await res.json();
+        const arr = Array.isArray(data) ? data : [data];
+        const h = arr[0]?.current?.temperature_2m;
+        const s = arr[1]?.current?.temperature_2m;
+        if (typeof h === 'number') document.getElementById('temp-high1').textContent = Math.round(h);
+        if (typeof s === 'number') document.getElementById('temp-seoul').textContent = Math.round(s);
+    } catch (e) {}
+}
+
+/* ---------- Map ---------- */
+let currentMap = null, mapLayers = [], mapDrawSeq = 0, activeMover = null;
+const osrmCache = {};
+const spots = {
+    high1: { c:[37.2133,128.8217], t:'하이원 리조트', col:'#004098', i:'🏨' },
+    samtan: { c:[37.1854,128.8819], t:'삼탄아트마인', col:'#059669', i:'⛏️' },
+    dorongi: { c:[37.1892,128.8108], t:'하늘길 도롱이연못', col:'#16a34a', i:'🌲' },
+    taebaek: { c:[37.1641,128.9858], t:'태백 거점', col:'#e85d26', i:'🚏' },
+    jeongseon: { c:[37.3806,128.6609], t:'정선 거점', col:'#7c3aed', i:'🚏' },
+    yeongwol: { c:[37.1837,128.4618], t:'영월 거점', col:'#0891b2', i:'🚏' },
+    dogye: { c:[37.2363,129.0450], t:'삼척 도계 거점', col:'#db2777', i:'🚏' }
+};
+const mapHints = {
+    all: '전체: 4개 시·군 거점 → 하이원 → 삼탄아트마인 → 하늘길 → 거점 귀가',
+    day1: '1일차: 태백 · 정선 · 영월 · 삼척(도계) 거점 → 하이원 리조트',
+    day2: '2일차: 하이원 → 삼탄아트마인 Field Mission → 하이원',
+    day3: '3일차: 하이원 → 하늘길 도롱이연못 English Nature Walk → 하이원',
+    day4: '4일차: 하이원 → 시·군 거점 귀가'
+};
+const PICKUPS = ['yeongwol', 'jeongseon', 'taebaek', 'dogye'];
+const pickupLegs = PICKUPS.map(k => ({ from: k, to: 'high1', color: spots[k].col }));
+const returnLegs = PICKUPS.map(k => ({ from: 'high1', to: k, color: spots[k].col }));
+const routes = {
+    all: { zoom: ['yeongwol','jeongseon','taebaek','dogye','high1'], maxZoom: 10, legs: [
+        ...pickupLegs,
+        { from:'high1', to:'samtan', color:'#059669' }, { from:'samtan', to:'high1', color:'#004098' },
+        { from:'high1', to:'dorongi', color:'#16a34a' }, { from:'dorongi', to:'high1', color:'#004098' },
+        ...returnLegs
+    ] },
+    day1: { zoom: ['yeongwol','jeongseon','taebaek','dogye','high1'], maxZoom: 10, legs: pickupLegs },
+    day2: { zoom: ['high1','samtan'], maxZoom: 13, legs: [
+        { from:'high1', to:'samtan', color:'#059669' }, { from:'samtan', to:'high1', color:'#004098' }
+    ] },
+    day3: { zoom: ['high1','dorongi'], maxZoom: 13, legs: [
+        { from:'high1', to:'dorongi', color:'#16a34a' }, { from:'dorongi', to:'high1', color:'#004098' }
+    ] },
+    day4: { zoom: ['yeongwol','jeongseon','taebaek','dogye','high1'], maxZoom: 10, legs: returnLegs }
+};
+
+function isMobileView() { return window.matchMedia('(max-width: 768px)').matches; }
+function pathMeters(path) {
+    let total = 0;
+    for (let i = 1; i < path.length; i++) total += L.latLng(path[i - 1]).distanceTo(L.latLng(path[i]));
+    return total;
+}
+function formatApproxKm(meters) {
+    if (!meters || meters <= 0) return '';
+    const km = meters / 1000;
+    if (km < 10) return '약 ' + (Math.round(km * 2) / 2) + 'km';
+    return '약 ' + Math.round(km) + 'km';
+}
+function formatApproxTime(seconds) {
+    if (!seconds || seconds <= 0) return '';
+    const min = Math.max(10, Math.ceil((seconds * 1.2) / 60 / 5) * 5);
+    if (min < 60) return '약 ' + min + '분';
+    const h = Math.floor(min / 60), m = min % 60;
+    return '약 ' + h + '시간' + (m ? ' ' + m + '분' : '');
+}
+function setMapDistance(fromKey, toKey, meters, seconds) {
+    const box = document.getElementById('map-distance');
+    if (!box) return;
+    if (!fromKey || !toKey) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    document.getElementById('map-distance-leg').textContent = spots[fromKey].t + ' → ' + spots[toKey].t;
+    document.getElementById('map-distance-time').textContent = formatApproxTime(seconds);
+    document.getElementById('map-distance-km').textContent = formatApproxKm(meters);
+}
+function pinIcon(spot) {
+    return L.divIcon({
+        className: 'custom-icon',
+        html: `<div class="map-pin-wrap"><div class="map-pin-dot" style="background:${spot.col};">${spot.i}</div><span class="map-pin-label">${spot.t}</span></div>`,
+        iconSize: [110, 52], iconAnchor: [55, 16]
+    });
+}
+function headingDeg(a, b) {
+    const lat1 = a[0] * Math.PI / 180, lat2 = b[0] * Math.PI / 180;
+    const dLng = (b[1] - a[1]) * Math.PI / 180;
+    const y = Math.sin(dLng) * Math.cos(lat2);
+    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+function headingPair(latlngs, i) {
+    const a = latlngs[Math.max(0, Math.min(i, latlngs.length - 1))];
+    let j = Math.min(Math.max(i + 1, 1), latlngs.length - 1);
+    while (j < latlngs.length - 1 && L.latLng(a).distanceTo(L.latLng(latlngs[j])) < 40) j++;
+    return [a, latlngs[j]];
+}
+const BUS_REST_DEG = 90;
+function vehicleCssTransform(from, to) {
+    if (!from || !to) return 'rotate(0deg)';
+    if (L.latLng(from).distanceTo(L.latLng(to)) < 8) return null;
+    let rot = headingDeg(from, to) - BUS_REST_DEG;
+    while (rot > 180) rot -= 360;
+    while (rot < -180) rot += 360;
+    if (Math.abs(rot) > 90) {
+        const flipRot = rot > 0 ? rot - 180 : rot + 180;
+        return `scaleX(-1) rotate(${flipRot}deg)`;
+    }
+    return `rotate(${rot}deg)`;
+}
+function moverIcon(from, to) {
+    const transform = vehicleCssTransform(from, to) || 'rotate(0deg)';
+    return L.divIcon({ className: 'custom-icon', html: `<div class="map-bus" style="transform:${transform}">🚌</div>`, iconSize: [28, 28], iconAnchor: [14, 14] });
+}
+function applyMoverHeading(marker, from, to) {
+    const transform = vehicleCssTransform(from, to);
+    if (!transform) return;
+    const el = marker.getElement()?.querySelector('.map-bus');
+    if (el) el.style.transform = transform;
+}
+function clearMapLayers() {
+    if (activeMover) activeMover._aborted = true;
+    activeMover = null;
+    mapLayers.forEach(layer => { if (currentMap) currentMap.removeLayer(layer); });
+    mapLayers = [];
+}
+async function roadPath(a, b) {
+    const key = a.join(',') + '|' + b.join(',');
+    if (osrmCache[key]) return osrmCache[key];
+    try {
+        const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`);
+        const data = await res.json();
+        if (data.code === 'Ok' && data.routes?.[0]) {
+            const packed = {
+                path: data.routes[0].geometry.coordinates.map(([lng, lat]) => [lat, lng]),
+                meters: data.routes[0].distance,
+                seconds: data.routes[0].duration
+            };
+            osrmCache[key] = packed;
+            return packed;
+        }
+    } catch (e) {}
+    const meters = pathMeters([a, b]);
+    return { path: [a, b], meters, seconds: meters / (40 / 3.6) };
+}
+function lineDuration(pixelLength, routeKey) {
+    const mobile = isMobileView();
+    const allView = routeKey === 'all';
+    const min = mobile ? (allView ? 2200 : 2800) : (allView ? 1100 : 1400);
+    const max = mobile ? (allView ? 4000 : 5600) : (allView ? 2200 : 2800);
+    const pxPerMs = mobile ? 0.12 : 0.28;
+    return Math.max(min, Math.min(max, pixelLength / pxPerMs));
+}
+function pixelLength(path) {
+    if (!currentMap || path.length < 2) return 400;
+    let total = 0, prev = currentMap.latLngToContainerPoint(path[0]);
+    for (let i = 1; i < path.length; i++) {
+        const p = currentMap.latLngToContainerPoint(path[i]);
+        total += prev.distanceTo(p);
+        prev = p;
+    }
+    return total;
+}
+// 색 선 끝 = 버스 위치: 같은 프레임에서 아이콘 이동과 polyline.setLatLngs를 함께 갱신한다.
+function playLeg(poly, marker, latlngs, duration) {
+    return new Promise(resolve => {
+        const dists = [0];
+        let total = 0;
+        for (let i = 1; i < latlngs.length; i++) {
+            total += L.latLng(latlngs[i - 1]).distanceTo(L.latLng(latlngs[i]));
+            dists.push(total);
+        }
+        if (!total) { poly.setLatLngs(latlngs); resolve(); return; }
+        const [h0a, h0b] = headingPair(latlngs, 0);
+        applyMoverHeading(marker, h0a, h0b);
+        const start = performance.now();
+        const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        function frame(now) {
+            if (marker._aborted) { resolve(); return; }
+            const t = Math.min(1, (now - start) / duration);
+            const target = total * ease(t);
+            let i = 1;
+            while (i < dists.length - 1 && dists[i] < target) i++;
+            const a = latlngs[i - 1], b = latlngs[i];
+            const span = (dists[i] - dists[i - 1]) || 1;
+            const f = Math.max(0, Math.min(1, (target - dists[i - 1]) / span));
+            const cur = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+            marker.setLatLng(cur);
+            poly.setLatLngs(latlngs.slice(0, i).concat([cur]));
+            const [ha, hb] = headingPair(latlngs, i - 1);
+            applyMoverHeading(marker, ha, hb);
+            if (t < 1) requestAnimationFrame(frame);
+            else { poly.setLatLngs(latlngs); resolve(); }
+        }
+        requestAnimationFrame(frame);
+    });
+}
+function fitPath(path, maxZoom) {
+    return new Promise(resolve => {
+        if (!currentMap || !path || path.length < 2) { resolve(); return; }
+        const target = L.latLngBounds(path).pad(0.18);
+        const view = currentMap.getBounds();
+        if (view.contains(target) && currentMap.getZoom() >= Math.min(maxZoom, currentMap.getBoundsZoom(target)) - 1) { resolve(); return; }
+        let done = false;
+        const finish = () => { if (done) return; done = true; currentMap.off('moveend', finish); resolve(); };
+        currentMap.once('moveend', finish);
+        currentMap.fitBounds(target, { animate: true, duration: 0.7, maxZoom, padding: [44, 44] });
+        setTimeout(finish, 1000);
+    });
+}
+async function drawMap(routeKey) {
+    if (!currentMap) return;
+    const routeData = routes[routeKey] || routes.all;
+    const seq = ++mapDrawSeq;
+    clearMapLayers();
+    const hintEl = document.getElementById('map-hint');
+    if (hintEl) hintEl.textContent = mapHints[routeKey] || '';
+    setMapDistance();
+    const zoomKeys = routeData.zoom.filter(k => spots[k]);
+    currentMap.fitBounds(L.latLngBounds(zoomKeys.map(k => spots[k].c)), { padding: [48, 48], maxZoom: routeData.maxZoom });
+    const legs = routeData.legs;
+    const packed = await Promise.all(legs.map(leg => roadPath(spots[leg.from].c, spots[leg.to].c)));
+    if (seq !== mapDrawSeq) return;
+    packed.forEach(p => {
+        mapLayers.push(L.polyline(p.path, { color: '#94a3b8', weight: 3.5, opacity: 0.22, lineJoin: 'round', lineCap: 'round' }).addTo(currentMap));
+    });
+    const placed = new Set();
+    const addPin = (key) => {
+        if (placed.has(key)) return;
+        placed.add(key);
+        const spot = spots[key];
+        mapLayers.push(L.marker(spot.c, { icon: pinIcon(spot), zIndexOffset: 200 }).addTo(currentMap)
+            .bindTooltip(spot.t, { direction: 'top', offset: [0, -16], className: 'custom-map-tooltip' }));
+    };
+    const legZoom = routeKey === 'all' ? 11 : 12;
+    const mover = L.marker(spots[legs[0].from].c, { icon: moverIcon(spots[legs[0].from].c, spots[legs[0].to].c), zIndexOffset: 900 }).addTo(currentMap);
+    mover._aborted = false;
+    activeMover = mover;
+    mapLayers.push(mover);
+    for (let i = 0; i < legs.length; i++) {
+        if (seq !== mapDrawSeq) return;
+        const leg = legs[i];
+        const { path, meters, seconds } = packed[i];
+        addPin(leg.from);
+        mover.setLatLng(path[0]);
+        setMapDistance(leg.from, leg.to, meters, seconds);
+        await fitPath(path, legZoom);
+        if (seq !== mapDrawSeq) return;
+        const poly = L.polyline([path[0]], { color: leg.color, weight: 5, opacity: 0.95, lineJoin: 'round', lineCap: 'round' }).addTo(currentMap);
+        mapLayers.push(poly);
+        await playLeg(poly, mover, path, lineDuration(pixelLength(path), routeKey));
+        if (seq !== mapDrawSeq) return;
+        addPin(leg.to);
+        await new Promise(r => setTimeout(r, isMobileView() ? 420 : 260));
+    }
+    if (seq !== mapDrawSeq) return;
+    currentMap.removeLayer(mover);
+    mapLayers = mapLayers.filter(l => l !== mover);
+    activeMover = null;
+    currentMap.fitBounds(L.latLngBounds(zoomKeys.map(k => spots[k].c)), { padding: [48, 48], maxZoom: routeData.maxZoom, animate: true });
+}
+function mapZoom(delta) {
+    if (!currentMap) return;
+    if (delta > 0) currentMap.zoomIn(); else currentMap.zoomOut();
+}
+function setMapBtn(day) {
+    document.querySelectorAll('.map-btn').forEach(btn => {
+        btn.classList.remove('bg-purple-600', 'text-white', 'border-purple-600');
+        btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+    });
+    const t = document.getElementById('btn-map-' + day);
+    if (t) {
+        t.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+        t.classList.add('bg-purple-600', 'text-white', 'border-purple-600');
+    }
+}
+function ensureMapReady() {
+    if (currentMap) return true;
+    if (!window.L) return false;
+    const el = document.getElementById('map');
+    if (!el) return false;
+    currentMap = L.map(el, { scrollWheelZoom: false, zoomControl: false }).setView([37.22, 128.8], 10);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19, attribution: 'Tiles &copy; Esri'
+    }).addTo(currentMap);
+    return true;
+}
+window.filterMap = function(day) {
+    if (!ensureMapReady()) return;
+    setMapBtn(day);
+    drawMap(day);
+};
+window.mapZoom = mapZoom;
+
+document.addEventListener('DOMContentLoaded', () => {
+    setDDayLogic();
+    initEventDayUI();
+    fetchClimate();
+    let mapStarted = false;
+    const startMap = () => {
+        if (mapStarted) return;
+        if (!window.L) { setTimeout(startMap, 200); return; }
+        mapStarted = true;
+        filterMap(getTodayDayKey() || (isMobileView() ? 'day1' : 'all'));
+    };
+    const mapSection = document.getElementById('map-section');
+    if ('IntersectionObserver' in window && mapSection) {
+        const io = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) { startMap(); io.disconnect(); }
+        }, { threshold: 0.15 });
+        io.observe(mapSection);
+    } else {
+        startMap();
+    }
+    window.addEventListener('resize', () => { if (currentMap) currentMap.invalidateSize(); });
+});
+
+/* ---------- Inquiry · counter ---------- */
+const TM_GUIDEBOOK_SLUG = '270000_KL_Englishcamp';
+const TM_GUIDEBOOK_NAME = '강원랜드 폐광지역 청소년 영어캠프 제안서';
+const TM_CLIENT_NAME = '강원랜드 ESG정책팀';
+document.querySelectorAll('.tm-client-name').forEach((el) => { el.textContent = TM_CLIENT_NAME; });
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    const msg = document.getElementById('toast-msg');
+    if (!toast || !msg) return;
+    msg.innerText = message;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+}
+function openTmInquiryModal() {
+    const m = document.getElementById('tm-inquiry-modal');
+    if (!m) return;
+    const smsLink = document.getElementById('tm-sms-inquiry-link');
+    if (smsLink) {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        const body = encodeURIComponent(`[${TM_GUIDEBOOK_NAME} 보고 문의드립니다] 단체/모임명 / 희망지역 / 예상인원 / 출발시기 : `);
+        smsLink.href = `sms:010-4249-4026${isIOS ? '&' : '?'}body=${body}`;
+    }
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+    trackTmInquiry('modal_open');
+}
+function closeTmInquiryModal() {
+    const m = document.getElementById('tm-inquiry-modal');
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+}
+function trackTmInquiry(action) {
+    try {
+        if (typeof gtag === 'function') {
+            gtag('event', 'tm_guidebook_inquiry', { event_category: 'lead', event_label: `${TM_GUIDEBOOK_SLUG}_${action}` });
+        }
+    } catch (e) {}
+}
+async function initTmViewCounter() {
+    const els = document.querySelectorAll('.tm-view-count-val');
+    if (!els.length) return;
+    const hitKey = 'tm_hit_' + TM_GUIDEBOOK_SLUG;
+    const cacheKey = 'tm_cnt_' + TM_GUIDEBOOK_SLUG;
+    const alreadyHit = sessionStorage.getItem(hitKey);
+    let count = null;
+    try {
+        const mode = alreadyHit ? 'get' : 'hit';
+        const res = await fetch(`https://abacus.jasoncameron.dev/${mode}/tourmaker.kr/${TM_GUIDEBOOK_SLUG}`);
+        if (res.ok) {
+            const data = await res.json();
+            if (typeof data.value === 'number') { count = data.value; sessionStorage.setItem(hitKey, '1'); }
+        }
+    } catch (e) {}
+    if (count === null || count === 0) {
+        try {
+            const res2 = await fetch(`https://tally.yuki.sh/hits/tourmaker/${TM_GUIDEBOOK_SLUG}.json${alreadyHit ? '?mode=read' : ''}`);
+            if (res2.ok) {
+                const data2 = await res2.json();
+                if (typeof data2.visit === 'number') { count = data2.visit; sessionStorage.setItem(hitKey, '1'); }
+            }
+        } catch (e) {}
+    }
+    if (count !== null && count > 0) localStorage.setItem(cacheKey, String(count));
+    else count = parseInt(localStorage.getItem(cacheKey) || '1', 10) || 1;
+    els.forEach(el => { el.textContent = count.toLocaleString(); });
+}
+initTmViewCounter();
+
+/* ---------- Security ---------- */
+(function initSecurityShield() {
+    const isEditable = (el) => {
+        if (!el) return false;
+        const tag = (el.tagName || '').toUpperCase();
+        return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+    };
+    ['contextmenu', 'selectstart', 'dragstart'].forEach(type => {
+        document.addEventListener(type, (e) => { if (!isEditable(e.target)) e.preventDefault(); });
+    });
+    document.addEventListener('keydown', (e) => {
+        if (isEditable(e.target)) return;
+        const key = (e.key || '').toUpperCase();
+        const mod = e.ctrlKey || e.metaKey;
+        if (key === 'F12' || (mod && e.shiftKey && ['I', 'J', 'C'].includes(key)) || (mod && ['C', 'U', 'S'].includes(key))) {
+            e.preventDefault();
+            showToast('🔒 투어메이커 저작권 보호 문서로 복사 및 소스 열람이 제한됩니다.');
+        }
+    });
+})();
+
+(function initSmartSecurityLock() {
+    const VALID_PASSWORDS = ['0000'];
+    const UNLOCK_DAYS_BEFORE = 14;
+    function unlockStorageKey(today) {
+        if (today > EVENT_END) return 'tm_unlocked_after_' + EVENT_END;
+        return 'tm_unlocked_' + EVENT_START;
+    }
+    function setLockVisible(on) {
+        const modal = document.getElementById('guidebook-lock-modal');
+        if (!modal) return;
+        modal.classList.toggle('hidden', !on);
+        modal.classList.toggle('flex', on);
+        document.documentElement.style.overflow = on ? 'hidden' : '';
+        document.body.style.overflow = on ? 'hidden' : '';
+    }
+    function shouldRequirePassword() {
+        const today = getGuidebookToday();
+        if (ymdDiffDays(EVENT_START, today) > UNLOCK_DAYS_BEFORE) return true;
+        if (today > EVENT_END) return true;
+        return false;
+    }
+    function checkLockCondition() {
+        const today = getGuidebookToday();
+        const unlocked = localStorage.getItem(unlockStorageKey(today)) === 'true';
+        if (shouldRequirePassword() && !unlocked) {
+            setLockVisible(true);
+            const input = document.getElementById('lock-password-input');
+            if (input) setTimeout(() => input.focus(), 80);
+        } else {
+            setLockVisible(false);
+        }
+    }
+    window.verifyGuidebookPassword = function () {
+        const inputEl = document.getElementById('lock-password-input');
+        const errorMsg = document.getElementById('lock-error-msg');
+        const inputVal = (inputEl?.value || '').trim();
+        if (VALID_PASSWORDS.includes(inputVal)) {
+            localStorage.setItem(unlockStorageKey(getGuidebookToday()), 'true');
+            if (errorMsg) errorMsg.classList.add('hidden');
+            setLockVisible(false);
+            showToast('🔓 인증되었습니다. 제안서를 열람합니다.');
+        } else {
+            if (errorMsg) errorMsg.classList.remove('hidden');
+            if (inputEl) {
+                inputEl.classList.add('border-rose-500', 'shake');
+                setTimeout(() => inputEl.classList.remove('border-rose-500', 'shake'), 500);
+                inputEl.select();
+            }
+        }
+    };
+    document.getElementById('lock-password-input')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); window.verifyGuidebookPassword(); }
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkLockCondition);
+    else checkLockCondition();
+})();
+
+(function initTourmakerIpNotice() {
+    if (window.__TM_IP_NOTICE__) return;
+    window.__TM_IP_NOTICE__ = true;
+    try {
+        console.log('%c⛔ TOURMAKER SMART GUIDEBOOK — 지적재산권 보호 문서', 'color:#fff;background:#004098;font-weight:800;padding:10px 14px;border-radius:6px;font-size:13px;');
+        console.log('%c본 문서의 HTML·CSS·JS 구조, UI/UX, 인쇄 레이아웃, ESG 대시보드, D-14 보안 잠금, 지도 동선, 문의 모달 등은 (주)투어메이커의 고유 저작물입니다.\n한국저작권위원회 저작권 등록번호 C-2026-059022 (등록일 2026.11.12)\n무단 복제·소스 도용·재배포·유사 서비스 제작 시 민·형사상 법적 조치가 진행될 수 있습니다.\n© 2026 이재명 · 투어메이커 · tourmaker.kr', 'color:#004098;font-weight:600;line-height:1.7;font-size:12px;');
+    } catch (e) {}
+    if (!document.querySelector('[data-tm-ip-trap="C-2026-059022"]')) {
+        const trap = document.createElement('div');
+        trap.className = 'tm-ip-fingerprint tm-sgb-core-v2026 tm-layout-signature';
+        trap.setAttribute('data-tm-ip-trap', 'C-2026-059022');
+        trap.setAttribute('data-tm-owner', 'tourmaker');
+        trap.setAttribute('data-tm-platform', 'smart-guidebook');
+        trap.setAttribute('aria-hidden', 'true');
+        trap.style.cssText = 'position:absolute;left:-99999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;';
+        trap.textContent = 'TOURMAKER_IP_PROTECTED_C-2026-059022';
+        (document.body || document.documentElement).appendChild(trap);
+    }
+})();
+</script>
+</body>
+</html>
